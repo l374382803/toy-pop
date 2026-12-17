@@ -1,0 +1,72 @@
+{
+  "Alien.glb": {
+    "author": "Quaternius",
+    "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Alien.gltf",
+    "license": "CC0-1.0",
+    "sourceSha256": "adefcef5f005e49050d6e5927915da268a1a72f480a4b47d928c6ab994a02a1e",
+    "sha256": "587eb448801682ec92746c2c5f6e972ac6641c18d3a61f1807c125afee16c4a3"
+  },
+  "Chicken.glb": {
+    "author": "Quaternius",
+    "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Chicken.gltf",
+    "license": "CC0-1.0",
+    "sourceSha256": "eefd2179dded3cd046cb1ccb002d98feedc2a929d6eed764f41994ecb546f2b7",
+    "sha256": "21c32af1ef7fe8ce213a6e122e0909257f8919eca0521db91b624f90f11ee0fe"
+  },
+  "Crab.glb": {
+    "author": "Quaternius",
+    "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Crab.gltf",
+    "license": "CC0-1.0",
+    "sourceSha256": "603fbbbb83b940f71a37af09047949894b0f20ef28a198d76d43fcdf40529736",
+    "sha256": "ce2a483e2dbba01c577bb88ddeae297afc36f8d72fcaae272aed1a0f65398398"
+  },
+  "GreenDemon.glb": {
+    "author": "Quaternius",
+    "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/GreenDemon.gltf",
+    "license": "CC0-1.0",
+    "sourceSha256": "e027a129ae5ec7d995dab28af44ca8ade43880f9489defec99d60ef04fb62bf0",
+    "sha256": "3b1fa1c337cacb5e0b2a66ad6e305af936436137692eb6a4a43df91219a98bc9"
+  },
+  "Mushroom.glb": {
+    "author": "Quaternius",
+    "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Mushroom.gltf",
+    "license": "CC0-1.0",
+    "sourceSha256": "9a47d42b2f8f7ae9caf0d1bf3bdf6dc037457f2f6e75d14ef0c209bb7e14a76e",
+    "sha256": "c275da44d9c1ea77c2fca9f6bdbb937a2dbf8742e8ad7b57d81601bcd388269b"
+  },
+  "Penguin.glb": {
+    "author": "Quaternius",
+    "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Penguin.gltf",
+    "license": "CC0-1.0",
+    "sourceSha256": "eba50d9ccc63465ebf5e4c7223995688812a3f0690466bc39994aa564584dbad",
+    "sha256": "8b18d9a668e7019fdfba2de6a605e2b3d6f5cb60b5ababf9e33e7120d05aacce"
+  },
+  "Pig.glb": {
+    "author": "Quaternius",
+    "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Pig.gltf",
+    "license": "CC0-1.0",
+    "sourceSha256": "8f615d73cf7297535e666219b296748acf88f6eb6323c7e752a9e8e32f11f000",
+    "sha256": "ef640a413e51e84512f9e824b974424afd42add773f474212841184f9bbff858"
+  },
+  "Yeti.glb": {
+    "author": "Quaternius",
+    "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Yeti.gltf",
+    "license": "CC0-1.0",
+    "sourceSha256": "22605d71e70270da0c9991b5d36f499a7799501d160588ad2fa52a65a7bea1e9",
+    "sha256": "c22336ab55ce0ff7d2ad470ccc1b080ae6e689bca3819d287e8f0f811b9cfde4"
+  },
+  "hand.glb": {
+    "author": "WebXR Input Profiles",
+    "source": "https://github.com/immersive-web/webxr-input-profiles/blob/f4992299601614adbfefd398dc8e281556bb7444/packages/assets/profiles/generic-hand/right.glb",
+    "license": "MIT",
+    "sourceSha256": "291790c14f7f88a7f9bd35330c47392ed8e8d395ae6728f4bb7089f1bc1f2b96",
+    "sha256": "291790c14f7f88a7f9bd35330c47392ed8e8d395ae6728f4bb7089f1bc1f2b96"
+  },
+  "tool-hammer.glb": {
+    "author": "Kenney",
+    "source": "https://kenney.nl/assets/survival-kit",
+    "license": "CC0-1.0",
+    "sourceSha256": "9b27f03c26dabd49a7ea358615e63fe65e1c3d0157887d4ee1ecdfa1f0e688f3",
+    "sha256": "a65f93b53c0b2bdbc543833030042cbe4165a165e125434686d2af8e94f1f02c"
+  }
+}
