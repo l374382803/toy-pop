@@ -1,31 +1,43 @@
 {
   "Chicken.glb": {
-    "author": "Quaternius",
-    "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Chicken.gltf",
-    "license": "CC0-1.0",
-    "sourceSha256": "eefd2179dded3cd046cb1ccb002d98feedc2a929d6eed764f41994ecb546f2b7",
-    "sha256": "c7e2b1345d4efb62b9d0b4b427f194e21e92cef319283ac0ac80f8391febcab7"
+    "author": "4licia (https://sketchfab.com/4licia)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/little-chick-7b5c08e070de4deeba8c693016c36cab",
+    "title": "Little Chick",
+    "sourceSha256": "96793742fcf37bc12938d2ac16c397f4d7d85adea61395e7df5c20446dd3901f",
+    "sha256": "da6d5ebccdb9c490d9507a8b4f131b7990e17e173dd6ebca750fc4e2db3cc1e2",
+    "originalTriangles": 118776,
+    "changes": "Adjusted size, orientation and materials, added armature, skin and seven actions"
   },
   "Crab.glb": {
-    "author": "Quaternius",
-    "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Crab.gltf",
-    "license": "CC0-1.0",
-    "sourceSha256": "603fbbbb83b940f71a37af09047949894b0f20ef28a198d76d43fcdf40529736",
-    "sha256": "6aa227d6dd4fcf38a4ad4a0885fb9643d4c45869b405b12c5575553a701a72e7"
+    "author": "smeerws (https://sketchfab.com/smeerws)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/masterpiecevr-crab-balloon-1d2915067249497c8e15433b834fe396",
+    "title": "MasterpieceVR | Crab-Balloon",
+    "sourceSha256": "e2624498c725ea9cc161b361123e87a4158237502e682bbcf35602efce9c6ede",
+    "sha256": "a818ef92d622d0df243e1ffd844179778dca3cc98b506a922ee88310e73e3e68",
+    "originalTriangles": 137975,
+    "changes": "Adjusted size, orientation and materials, added armature, skin and seven actions"
   },
   "Mushroom.glb": {
-    "author": "Quaternius",
-    "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Mushroom.gltf",
-    "license": "CC0-1.0",
-    "sourceSha256": "9a47d42b2f8f7ae9caf0d1bf3bdf6dc037457f2f6e75d14ef0c209bb7e14a76e",
-    "sha256": "673052ae98e164afec8dbc470b080ab879c49377dee588f90ecbf698af939197"
+    "author": "sigomatix (https://sketchfab.com/sigomatix)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/cute-mushroom-6fbed6b70a5a438d95a9ddb68a252b31",
+    "title": "Cute mushroom",
+    "sourceSha256": "57a49147005d974c2fa4af771f484805bc8beb08b864927d503ac316a1d6af87",
+    "sha256": "8abaf4238c654755637cd022f7ed6b53a271ba67cad25a6d9fa33dbec8ee335f",
+    "originalTriangles": 37188,
+    "changes": "Adjusted size, orientation and materials, added armature, skin and seven actions"
   },
   "Penguin.glb": {
-    "author": "Quaternius",
-    "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Penguin.gltf",
-    "license": "CC0-1.0",
-    "sourceSha256": "eba50d9ccc63465ebf5e4c7223995688812a3f0690466bc39994aa564584dbad",
-    "sha256": "40ac437af842071b26e2b0e9960e8065c838a7a9eac1c4565a98e1c6a251730b"
+    "author": "Felix_Lim (https://sketchfab.com/Felix_Lim)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/cute-penguin-9th-may-2020-d2156bead52541e58a9c8ff3ec59624c",
+    "title": "Cute Penguin 9th May 2020",
+    "sourceSha256": "ea4a0c88fe31d25241ec755388531a40c4e417b2f8b40b766e035872d74e3848",
+    "sha256": "174445e55d752a539309c1be2e87f164b23ce73cd08c0fd20ab79f9776b67851",
+    "originalTriangles": 111552,
+    "changes": "Adjusted size, orientation and materials, added armature, skin and seven actions"
   },
   "Pig.glb": {
     "author": "mistour (https://sketchfab.com/mistour)",
@@ -45,11 +57,14 @@
     "sha256": "291790c14f7f88a7f9bd35330c47392ed8e8d395ae6728f4bb7089f1bc1f2b96"
   },
   "tool-hammer.glb": {
-    "author": "Kenney",
-    "source": "https://kenney.nl/assets/survival-kit",
-    "license": "CC0-1.0",
-    "sourceSha256": "9b27f03c26dabd49a7ea358615e63fe65e1c3d0157887d4ee1ecdfa1f0e688f3",
-    "sha256": "50a98a2e9c8a271aa7c44d3d6bad3bb9c49bfc19c01b2215194b7732d6d261b4"
+    "author": "Pedro Perim (https://sketchfab.com/PedroPerim)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/toy-hammer-a190e92f53814532bf2ef03ec56bd16a",
+    "title": "Toy Hammer",
+    "sourceSha256": "8ab174ecaa4cec71d07aea200c6e20926a45dcbe9bb8e355292278bd69ef195d",
+    "sha256": "23d0d757daa9124c0c5a174d9fb6962e7cdeb8ed8eea729f0332edfa7f079153",
+    "originalTriangles": 7504,
+    "changes": "Rescaled handle and head, adapted colors and grip"
   },
   "Unicorn.glb": {
     "author": "rocio gonzalez (https://sketchfab.com/roocioo0016)",
@@ -72,13 +87,23 @@
     "changes": "Reoriented, rescaled, adapted materials, rigged and animated for ToyPop"
   },
   "Octopus.glb": {
-    "author": "henningrs (https://sketchfab.com/henningrs)",
+    "author": "xiaotian_prints (https://sketchfab.com/xiaotian_prints)",
     "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
-    "source": "https://sketchfab.com/3d-models/octopus-873f8e6aa40d4b1ea878d4d5630c2851",
-    "title": "octopus",
-    "sourceSha256": "429da1310a87aa21aa81779e6bd89233712120138da93c6ed78e38aedfdbeece",
-    "sha256": "940d9c867bdfe2f1833f59844e7fd78fc91490807e13552e0bc3cf1270ec6c04",
-    "originalTriangles": 13044,
-    "changes": "Reoriented, rescaled, adapted materials, rigged and animated for ToyPop"
+    "source": "https://sketchfab.com/3d-models/cute-octopus-w-bow-tie-aca3a0004d3548c7b2fd0c008ecb8ba5",
+    "title": "Cute Octopus W/ Bow Tie",
+    "sourceSha256": "9f42d654ba203dfa4b5262085f5a473f797e77651c4bca7bf161aada92c2af04",
+    "sha256": "08bb98d9b47f35398e3d604a552e9fe35f158a0681c3eac9c1087ff68db3f0b7",
+    "originalTriangles": 171394,
+    "changes": "Adjusted size, orientation and materials, added armature, skin and seven actions"
+  },
+  "Gift.glb": {
+    "author": "Rofnay (https://sketchfab.com/Rofnay)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/a-gift-box-1a53662e300b4d7e9ae39eba101409ea",
+    "title": "A Gift Box",
+    "sourceSha256": "e9bf354425e52036130c896e2ae6d2258f36a891cd50eac1824fa63ab79865c8",
+    "sha256": "382766e3066df2e7c11ae32f8cad86ec0ebae674d071dbc91ade235acda33ab7",
+    "originalTriangles": 123440,
+    "changes": "Separated lid and ribbon for animation, adjusted size and colors"
   }
 }
