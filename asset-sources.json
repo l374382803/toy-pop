@@ -10,13 +10,13 @@
     "changes": "Adjusted size, orientation and materials, added armature, skin and seven actions"
   },
   "Crab.glb": {
-    "author": "smeerws (https://sketchfab.com/smeerws)",
+    "author": "Carlos.Maciel (https://sketchfab.com/Carlos.Maciel)",
     "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
-    "source": "https://sketchfab.com/3d-models/masterpiecevr-crab-balloon-1d2915067249497c8e15433b834fe396",
-    "title": "MasterpieceVR | Crab-Balloon",
-    "sourceSha256": "e2624498c725ea9cc161b361123e87a4158237502e682bbcf35602efce9c6ede",
-    "sha256": "a818ef92d622d0df243e1ffd844179778dca3cc98b506a922ee88310e73e3e68",
-    "originalTriangles": 137975,
+    "source": "https://sketchfab.com/3d-models/crab-3d1442eb9e6844dc9c2ef6093328b7ae",
+    "title": "Crab",
+    "sourceSha256": "f950becea4e3e5c6b2729af539eb5e79029704757e1f5efb0a6091fba8843a04",
+    "sha256": "ab90db42aaee08b3e26d1190b2ce9899d9dab72bd88e7c265278f2672b662981",
+    "originalTriangles": 194434,
     "changes": "Adjusted size, orientation and materials, added armature, skin and seven actions"
   },
   "Mushroom.glb": {
@@ -97,13 +97,13 @@
     "changes": "Adjusted size, orientation and materials, added armature, skin and seven actions"
   },
   "Gift.glb": {
-    "author": "Rofnay (https://sketchfab.com/Rofnay)",
+    "author": "AyoubBani (https://sketchfab.com/AyoubBani)",
     "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
-    "source": "https://sketchfab.com/3d-models/a-gift-box-1a53662e300b4d7e9ae39eba101409ea",
-    "title": "A Gift Box",
-    "sourceSha256": "e9bf354425e52036130c896e2ae6d2258f36a891cd50eac1824fa63ab79865c8",
-    "sha256": "382766e3066df2e7c11ae32f8cad86ec0ebae674d071dbc91ade235acda33ab7",
-    "originalTriangles": 123440,
+    "source": "https://sketchfab.com/3d-models/gift-21e5615a6a9d468f88cb6bfaf853322c",
+    "title": "Gift",
+    "sourceSha256": "217778373cf4bde9c612c8f5fdd18d0b31de01b87ab1baa9d77b72fb1442fa89",
+    "sha256": "930434183c5cd7c27464404953d499fac067f6d703b63fd363c6857bb5c9cf55",
+    "originalTriangles": 28022,
     "changes": "Separated lid and ribbon for animation, adjusted size and colors"
   }
 }
