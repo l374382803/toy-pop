@@ -1,11 +1,4 @@
 {
-  "Alien.glb": {
-    "author": "Quaternius",
-    "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Alien.gltf",
-    "license": "CC0-1.0",
-    "sourceSha256": "adefcef5f005e49050d6e5927915da268a1a72f480a4b47d928c6ab994a02a1e",
-    "sha256": "56381fc3f090f332f2040f325a9cb3f610e32e31e5cfdade229af3eaf58b328f"
-  },
   "Chicken.glb": {
     "author": "Quaternius",
     "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Chicken.gltf",
@@ -19,13 +12,6 @@
     "license": "CC0-1.0",
     "sourceSha256": "603fbbbb83b940f71a37af09047949894b0f20ef28a198d76d43fcdf40529736",
     "sha256": "6aa227d6dd4fcf38a4ad4a0885fb9643d4c45869b405b12c5575553a701a72e7"
-  },
-  "Deer.glb": {
-    "author": "Quaternius",
-    "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Deer.gltf",
-    "license": "CC0-1.0",
-    "sourceSha256": "d97b3a935c8112cbcefed00171fe216c1e62d3597521893ba7aa40d23ecb34f8",
-    "sha256": "059e160aa76ae2c127f9e6120768acd5de35ef7907acde1d6dde7f65bc46ecf4"
   },
   "Mushroom.glb": {
     "author": "Quaternius",
@@ -42,18 +28,14 @@
     "sha256": "40ac437af842071b26e2b0e9960e8065c838a7a9eac1c4565a98e1c6a251730b"
   },
   "Pig.glb": {
-    "author": "Quaternius",
-    "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Pig.gltf",
-    "license": "CC0-1.0",
-    "sourceSha256": "8f615d73cf7297535e666219b296748acf88f6eb6323c7e752a9e8e32f11f000",
-    "sha256": "5387146363162d1068e78832c6f280bb5cddf73c1b1ac2c0c27176d0f8f080dd"
-  },
-  "YellowDragon.glb": {
-    "author": "Quaternius",
-    "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/YellowDragon.gltf",
-    "license": "CC0-1.0",
-    "sourceSha256": "36533a6e63b09126708888a5ec606f1554190b51bf177b11be120f47de453e29",
-    "sha256": "f39aa2f6d3366961126381dc78a7ef5149f0705b243e9fd72fb1ceb029b75fc6"
+    "author": "mistour (https://sketchfab.com/mistour)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/piggy-bank-d4387ba82d8f4dda85826ee5815640b9",
+    "title": "Piggy Bank",
+    "sourceSha256": "d81cfcf2e3a9e1b216c03dbf9801884b3cc0c90de276bb228a9a8b782bae74b1",
+    "sha256": "800f75bb20abc297ab68a6f4a32e410eed983ff261c12bdbbf662d8af98c1b05",
+    "originalTriangles": 33792,
+    "changes": "Reoriented, rescaled, adapted materials, rigged and animated for ToyPop"
   },
   "hand.glb": {
     "author": "WebXR Input Profiles",
@@ -68,5 +50,35 @@
     "license": "CC0-1.0",
     "sourceSha256": "9b27f03c26dabd49a7ea358615e63fe65e1c3d0157887d4ee1ecdfa1f0e688f3",
     "sha256": "50a98a2e9c8a271aa7c44d3d6bad3bb9c49bfc19c01b2215194b7732d6d261b4"
+  },
+  "Unicorn.glb": {
+    "author": "rocio gonzalez (https://sketchfab.com/roocioo0016)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/unicornio-04158f1247e943faa0f1f32601342605",
+    "title": "unicornio",
+    "sourceSha256": "2bd1aca563633cdc5f330ae9a086ee1b12a95ccdd920cc5e77cefe6b0a7cbbfc",
+    "sha256": "8a9fe009e58e5683cfcd91b454dfd9a0f3664e8f6174adbc38a95302f28e1514",
+    "originalTriangles": 50240,
+    "changes": "Reoriented, rescaled, adapted materials, rigged and animated for ToyPop"
+  },
+  "Dino.glb": {
+    "author": "Carlos.Maciel (https://sketchfab.com/Carlos.Maciel)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/dino-cartoon-faac9cc8b9c44b77a5d104819f3d67c8",
+    "title": "Dino Cartoon",
+    "sourceSha256": "3948d70fdc75e55ba86ae3d4a6b105e4d913e3cd59ffdae841056eda6e44d140",
+    "sha256": "ba1c3b18b3fb3b9f2cd0ef2afd69a058281e26624f1e80311ef08dee9449eaa1",
+    "originalTriangles": 103292,
+    "changes": "Reoriented, rescaled, adapted materials, rigged and animated for ToyPop"
+  },
+  "Octopus.glb": {
+    "author": "henningrs (https://sketchfab.com/henningrs)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/octopus-873f8e6aa40d4b1ea878d4d5630c2851",
+    "title": "octopus",
+    "sourceSha256": "429da1310a87aa21aa81779e6bd89233712120138da93c6ed78e38aedfdbeece",
+    "sha256": "940d9c867bdfe2f1833f59844e7fd78fc91490807e13552e0bc3cf1270ec6c04",
+    "originalTriangles": 13044,
+    "changes": "Reoriented, rescaled, adapted materials, rigged and animated for ToyPop"
   }
 }
