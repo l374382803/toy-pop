@@ -4,56 +4,56 @@
     "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Alien.gltf",
     "license": "CC0-1.0",
     "sourceSha256": "adefcef5f005e49050d6e5927915da268a1a72f480a4b47d928c6ab994a02a1e",
-    "sha256": "587eb448801682ec92746c2c5f6e972ac6641c18d3a61f1807c125afee16c4a3"
+    "sha256": "56381fc3f090f332f2040f325a9cb3f610e32e31e5cfdade229af3eaf58b328f"
   },
   "Chicken.glb": {
     "author": "Quaternius",
     "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Chicken.gltf",
     "license": "CC0-1.0",
     "sourceSha256": "eefd2179dded3cd046cb1ccb002d98feedc2a929d6eed764f41994ecb546f2b7",
-    "sha256": "21c32af1ef7fe8ce213a6e122e0909257f8919eca0521db91b624f90f11ee0fe"
+    "sha256": "c7e2b1345d4efb62b9d0b4b427f194e21e92cef319283ac0ac80f8391febcab7"
   },
   "Crab.glb": {
     "author": "Quaternius",
     "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Crab.gltf",
     "license": "CC0-1.0",
     "sourceSha256": "603fbbbb83b940f71a37af09047949894b0f20ef28a198d76d43fcdf40529736",
-    "sha256": "ce2a483e2dbba01c577bb88ddeae297afc36f8d72fcaae272aed1a0f65398398"
+    "sha256": "6aa227d6dd4fcf38a4ad4a0885fb9643d4c45869b405b12c5575553a701a72e7"
   },
-  "GreenDemon.glb": {
+  "Deer.glb": {
     "author": "Quaternius",
-    "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/GreenDemon.gltf",
+    "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Deer.gltf",
     "license": "CC0-1.0",
-    "sourceSha256": "e027a129ae5ec7d995dab28af44ca8ade43880f9489defec99d60ef04fb62bf0",
-    "sha256": "3b1fa1c337cacb5e0b2a66ad6e305af936436137692eb6a4a43df91219a98bc9"
+    "sourceSha256": "d97b3a935c8112cbcefed00171fe216c1e62d3597521893ba7aa40d23ecb34f8",
+    "sha256": "059e160aa76ae2c127f9e6120768acd5de35ef7907acde1d6dde7f65bc46ecf4"
   },
   "Mushroom.glb": {
     "author": "Quaternius",
     "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Mushroom.gltf",
     "license": "CC0-1.0",
     "sourceSha256": "9a47d42b2f8f7ae9caf0d1bf3bdf6dc037457f2f6e75d14ef0c209bb7e14a76e",
-    "sha256": "c275da44d9c1ea77c2fca9f6bdbb937a2dbf8742e8ad7b57d81601bcd388269b"
+    "sha256": "673052ae98e164afec8dbc470b080ab879c49377dee588f90ecbf698af939197"
   },
   "Penguin.glb": {
     "author": "Quaternius",
     "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Penguin.gltf",
     "license": "CC0-1.0",
     "sourceSha256": "eba50d9ccc63465ebf5e4c7223995688812a3f0690466bc39994aa564584dbad",
-    "sha256": "8b18d9a668e7019fdfba2de6a605e2b3d6f5cb60b5ababf9e33e7120d05aacce"
+    "sha256": "40ac437af842071b26e2b0e9960e8065c838a7a9eac1c4565a98e1c6a251730b"
   },
   "Pig.glb": {
     "author": "Quaternius",
     "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Pig.gltf",
     "license": "CC0-1.0",
     "sourceSha256": "8f615d73cf7297535e666219b296748acf88f6eb6323c7e752a9e8e32f11f000",
-    "sha256": "ef640a413e51e84512f9e824b974424afd42add773f474212841184f9bbff858"
+    "sha256": "5387146363162d1068e78832c6f280bb5cddf73c1b1ac2c0c27176d0f8f080dd"
   },
-  "Yeti.glb": {
+  "YellowDragon.glb": {
     "author": "Quaternius",
-    "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/Yeti.gltf",
+    "source": "https://github.com/agentkaerf/FreeModels/blob/db3df04d1e4714298a09510b26fb6de6645138a2/Cute%20Animated%20Monsters%20-%20Aug%202020/glTF/YellowDragon.gltf",
     "license": "CC0-1.0",
-    "sourceSha256": "22605d71e70270da0c9991b5d36f499a7799501d160588ad2fa52a65a7bea1e9",
-    "sha256": "c22336ab55ce0ff7d2ad470ccc1b080ae6e689bca3819d287e8f0f811b9cfde4"
+    "sourceSha256": "36533a6e63b09126708888a5ec606f1554190b51bf177b11be120f47de453e29",
+    "sha256": "f39aa2f6d3366961126381dc78a7ef5149f0705b243e9fd72fb1ceb029b75fc6"
   },
   "hand.glb": {
     "author": "WebXR Input Profiles",
@@ -67,6 +67,6 @@
     "source": "https://kenney.nl/assets/survival-kit",
     "license": "CC0-1.0",
     "sourceSha256": "9b27f03c26dabd49a7ea358615e63fe65e1c3d0157887d4ee1ecdfa1f0e688f3",
-    "sha256": "a65f93b53c0b2bdbc543833030042cbe4165a165e125434686d2af8e94f1f02c"
+    "sha256": "50a98a2e9c8a271aa7c44d3d6bad3bb9c49bfc19c01b2215194b7732d6d261b4"
   }
 }
