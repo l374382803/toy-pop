@@ -204,5 +204,32 @@
     "changes": "保留家具与室内布置，合并静态网格，调整灯光、比例和可行走区域。",
     "sha256": "59ef133e0e69852c5080b4fa7c731abbca20ec5cb53c3c0c9fd7b63ada1e6a4b",
     "sourceSha256": "059d66e37e58460b9934192ce7f994458f83aa7d76a932a5167e7dcc349fc40f"
+  },
+  "Carousel": {
+    "title": "Ferris Wheel",
+    "author": "3d.xyz",
+    "source": "https://sketchfab.com/models/083804b02304412cbc2aef6c28bed357",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "拆分轮架、轮辐和座舱，调整入口、材质和乘坐动画。",
+    "sha256": "a9a3d20eb749ec9d0ac5b2cf1f03ba534740c9561339f7252020bae853a5bcd9",
+    "sourceSha256": "c77bdf3fc209ecb3df70922e81a1fe38cb27efa58a5292935be06137f1d9c18a"
+  },
+  "Hall": {
+    "title": "Throne room - Medieval Fantasy Challenge",
+    "author": "tuturu",
+    "source": "https://sketchfab.com/models/6b9bd21610d4465d872bfcfe176e98e1",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "保留原王座大厅，调整光照、比例与通行范围。",
+    "sha256": "2d635362d3a0d42e4604d62e1ee8daf7ed1cc7d26fa879f2072791c655af6d76",
+    "sourceSha256": "2d635362d3a0d42e4604d62e1ee8daf7ed1cc7d26fa879f2072791c655af6d76"
+  },
+  "Library": {
+    "title": "Mozilla Hubs Challenge - Wizard’s Library",
+    "author": "mediochrea",
+    "source": "https://sketchfab.com/models/36ce7f88393749caaed5d8b700f7b5d1",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "提取上层图书馆和天球仪，合并网格，调整纹理、照明和旋转动画。",
+    "sha256": "d09500e10fa4c45b13e1127ed6c37bd7f3884f5544a1eb249ec508b40f12424a",
+    "sourceSha256": "cb09b3f719889d1dd81399bbce65445c25e3bab9c203e155d08050eaa95ab940"
   }
 }
