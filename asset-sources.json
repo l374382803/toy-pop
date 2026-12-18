@@ -105,5 +105,68 @@
     "sha256": "fe1a2aba3a359d66f125883883c50071c744081eb39de3b72e3af469a7ecd6ba",
     "originalTriangles": 11032,
     "changes": "Removed bow and vertical band. Split the artist's lid into two hinged flaps and adjusted proportions and colors. Recessed the interior and removed the base ribbon. Refitted both flaps to the rim and moved their pivots to the folds."
+  },
+  "Summer": {
+    "title": "Summer girl",
+    "author": "xenia.lipilina",
+    "source": "https://sketchfab.com/models/619cfd5b08ca46589ed3ad9f6154179f",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "3ac6774b1246e220dc20d0b55dad1c6f2ac545905eb611d5c1d212d5410fe148",
+    "changes": "保留原角色和骨骼，恢复绑定姿态，制作八段游戏动作并调整材质。",
+    "sourceSha256": "a94d76463a805a7961330586af11055268f278f0528b87ff0effc491ada72abe"
+  },
+  "Castle": {
+    "title": "Candy Kingdom",
+    "author": "Shannen.Manansala",
+    "source": "https://sketchfab.com/models/c5157b378fdf42808376664a67008b2d",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "830c1560322f4eab47b4af58e30cb55a941f2c167b2aa5c4091827fcb93dc68d",
+    "changes": "合并城堡网格，调整比例、灯光与表面。",
+    "sourceSha256": "92281e4b5ba16f1d677083cce02076518d00dc9532accf6618a8dd0ac5d75a52"
+  },
+  "Cake": {
+    "title": "3December - Day 12 - Cake",
+    "author": "Izzy",
+    "source": "https://sketchfab.com/models/04ada1675a5b49ed9a192a551c155b32",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "3175bc90c184599d613c8aaee16dc3ee274c6be04c7556be510e4a22aafe082e",
+    "changes": "分别提取蛋糕屋、云和球，调整颜色和比例。",
+    "sourceSha256": "c8440df9eec1ccc7a0782610de8446c67a7456860ab852b0f3509407d85819e6"
+  },
+  "Court": {
+    "title": "THE PLAYGROUND",
+    "author": "ScaryPlasmon",
+    "source": "https://sketchfab.com/models/737ecf75ca5e4dc9902a1e3988051831",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "fe524bef549ddc83e64fe147885bd1954b50a8fe55fc7f395ff43e577f305e9f",
+    "changes": "保留拼花地面，调整材质和高度。",
+    "sourceSha256": "e4bc1e0c98ba4dfdf009e4f4f7dacbcdad2ad47de075282ad09ab915f15e52a8"
+  },
+  "Sweets": {
+    "title": "'Candyland' - Static 3D Model",
+    "author": "SenorSquid",
+    "source": "https://sketchfab.com/models/4925335cdcc44756b77260f66a173c9b",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "7d61f9539ce2869b526f20df85fe5eb3cde22064f3cc94aebce8c8a0e13253da",
+    "changes": "提取薄荷糖地基、棒棒糖和糖果手杖，重排场景。",
+    "sourceSha256": "0ae5fbf78fc4743830d332f329bd1268f02fbed97032039a0da756fe18c2b2ee"
+  },
+  "Island": {
+    "title": "Amusement Park Island",
+    "author": "Omid Saadat",
+    "source": "https://sketchfab.com/models/9530547b964141909af87148bf13dd49",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "6b8025d04b067ee71016b24ba32c8fb294c734459f32f2bd984ce68951292dcd",
+    "changes": "缩放游乐岛，保留原动画。",
+    "sourceSha256": "6b8025d04b067ee71016b24ba32c8fb294c734459f32f2bd984ce68951292dcd"
+  },
+  "Wheel": {
+    "title": "Ferris Wheel",
+    "author": "SkyeSladeUT",
+    "source": "https://sketchfab.com/models/22d13b14e0a4455db9e4fb37cda960cc",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "sha256": "7dd681be9161dfaf4f0d0ac468bfdf5d35b2818343b65438745f7ec8b08050ea",
+    "changes": "调整朝向和比例，保留摩天轮动画。",
+    "sourceSha256": "7dd681be9161dfaf4f0d0ac468bfdf5d35b2818343b65438745f7ec8b08050ea"
   }
 }
