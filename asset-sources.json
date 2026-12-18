@@ -168,5 +168,41 @@
     "sha256": "7dd681be9161dfaf4f0d0ac468bfdf5d35b2818343b65438745f7ec8b08050ea",
     "changes": "调整朝向和比例，保留摩天轮动画。",
     "sourceSha256": "7dd681be9161dfaf4f0d0ac468bfdf5d35b2818343b65438745f7ec8b08050ea"
+  },
+  "Biscuit": {
+    "title": "Little floating island",
+    "author": "tharadelamo",
+    "source": "https://sketchfab.com/models/045ab0df160d4ae99be91dd46d4030fb",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "提取岛身、草坪与植被，调整配色并布置为可跳跃的平台。",
+    "sha256": "e56dcd079c6d6ab98ecd48934030ef432965ea56d75af5ebe0511479ada87ee0",
+    "sourceSha256": "b35bda495c50bfb904909742a5c4a9a40d1edf3feb84841023d30571da6de854"
+  },
+  "Chute": {
+    "title": "Slide PlayGround",
+    "author": "vaedskalw",
+    "source": "https://sketchfab.com/models/e59c8559ba42463881732790dcbfbb3c",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "合并网格，重新配色，按原模型滑道与阶梯适配移动。",
+    "sha256": "b4bb89e65dbbee7a84056387b34616559aa97c1445d2628244107bc6ca6029f7",
+    "sourceSha256": "b0e977732c910281804f556c131c702d7b40c3b3c79d84f1248fa394c7fe06b0"
+  },
+  "Parlor": {
+    "title": "Candy House",
+    "author": "Jackie Do",
+    "source": "https://sketchfab.com/models/4c173fc51b814048a25856d936094e22",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "转换材质，调整糖霜色彩和入口尺寸。",
+    "sha256": "6fcc3873db90ecdf5cc70c2d1a280d3760bb15b221e88c4fb4357d34e43fbcbb",
+    "sourceSha256": "2b7958907d020397b98e1d1a8b70be6b7e69191be697fb3b823d4f5fa9bc511d"
+  },
+  "Loft": {
+    "title": "Cute Isometric Room ✿",
+    "author": "JaDe.Dfr",
+    "source": "https://sketchfab.com/models/59429ffd87474792b15132a7df4c965f",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "保留家具与室内布置，合并静态网格，调整灯光、比例和可行走区域。",
+    "sha256": "59ef133e0e69852c5080b4fa7c731abbca20ec5cb53c3c0c9fd7b63ada1e6a4b",
+    "sourceSha256": "059d66e37e58460b9934192ce7f994458f83aa7d76a932a5167e7dcc349fc40f"
   }
 }
