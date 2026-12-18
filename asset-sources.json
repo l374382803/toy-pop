@@ -102,8 +102,8 @@
     "source": "https://sketchfab.com/3d-models/present-v2-1cf0ba39a67441498652123ea1c84239",
     "title": "Present v2",
     "sourceSha256": "0772753613b0c111b309414eafecf94472560e47469e57d822d9ed4dc415e8c5",
-    "sha256": "cd8f8df876eda9b9195ed2c00df5a35114e4093f6e9bcd367b629c9679462480",
+    "sha256": "f566584036d40f2ee48c43a079cffcb7cee069236eefcb3af749a61a3c53afb7",
     "originalTriangles": 11032,
-    "changes": "Removed bow and vertical band, grouped lid for animation, adjusted size and colors"
+    "changes": "Removed bow and vertical band. Split the artist's lid into two hinged flaps and adjusted proportions and colors."
   }
 }
