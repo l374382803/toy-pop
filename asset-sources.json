@@ -102,8 +102,8 @@
     "source": "https://sketchfab.com/3d-models/present-v2-1cf0ba39a67441498652123ea1c84239",
     "title": "Present v2",
     "sourceSha256": "0772753613b0c111b309414eafecf94472560e47469e57d822d9ed4dc415e8c5",
-    "sha256": "453aa90737b3815127be7a62e7d1d1a207b4d3dac2f9854edd15be549e05f122",
+    "sha256": "fe1a2aba3a359d66f125883883c50071c744081eb39de3b72e3af469a7ecd6ba",
     "originalTriangles": 11032,
-    "changes": "Removed bow and vertical band. Split the artist's lid into two hinged flaps and adjusted proportions and colors. Recessed the interior and trimmed the band at the rim."
+    "changes": "Removed bow and vertical band. Split the artist's lid into two hinged flaps and adjusted proportions and colors. Recessed the interior and removed the base ribbon. Refitted both flaps to the rim and moved their pivots to the folds."
   }
 }
