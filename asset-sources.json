@@ -357,5 +357,48 @@
     "changes": "保留原手绘松饼及蜂蜜模型，运行时调整尺寸并配合进餐动作。",
     "sha256": "7d7647aea6fcfd0483554a96fca2bf1a5c916607ea8c0851ef0e96da492d033e",
     "sourceSha256": "7d7647aea6fcfd0483554a96fca2bf1a5c916607ea8c0851ef0e96da492d033e"
+  },
+  "Fridge": {
+    "title": "Kitchen Stylized",
+    "author": "Vladyslav Holhanov",
+    "source": "https://sketchfab.com/3d-models/kitchen-stylized-06c98c98ba604ff7b22a9c98a4a6ae64",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "sourceSha256": "51843c59ceea90eec530c97c304069f0e9f5a4ca888b5be5c1244a05b0bdd48c",
+    "sha256": "0e4c891631c958ecca9c39c1599ad6b5a690da99666138a36c8a7f7446cb01e2",
+    "extras": [
+      {
+        "title": "Refrigerator Lowpoly",
+        "author": "OnOne Supplies",
+        "source": "https://sketchfab.com/3d-models/refrigerator-lowpoly-4f45163bb6d2408c8f5a0d957acabbd7",
+        "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "26b1bbb076ca688b696bb75ae002740c1bdf1ba2c351f07fefa448d89d6824b3"
+      },
+      {
+        "title": "Isometric Kitchen (Study Render)",
+        "author": "Slevea",
+        "source": "https://sketchfab.com/3d-models/isometric-kitchen-study-render-699168dff5094f009f9b66ae4e59f448",
+        "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+        "sourceSha256": "a74660fbd9baacdd32f77fab643274e5869e8c973aef9ad96d5201a81c51afc2"
+      }
+    ],
+    "changes": "保留圆弧外壳和把手，分离下柜门，调整转轴、配色及比例，移植内胆、隔板、门架与饮料瓶并使用 Meshopt 压缩。另两件作品均按 CC BY 4.0 署名。Refrigerator Lowpoly / OnOne Supplies https://sketchfab.com/3d-models/refrigerator-lowpoly-4f45163bb6d2408c8f5a0d957acabbd7、Isometric Kitchen (Study Render) / Slevea https://sketchfab.com/3d-models/isometric-kitchen-study-render-699168dff5094f009f9b66ae4e59f448"
+  },
+  "Laundry": {
+    "title": "[Stylized] Washing machine",
+    "author": "metrosp",
+    "source": "https://sketchfab.com/models/5ee9aa73c0344183ac2b14355b32e5ed",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "拆分门框及玻璃、内筒、旋钮和显示面板，适配动作与舱门材质，WebP 与 Meshopt 压缩。",
+    "sha256": "a3c9c5028f7ad57b551d2fbd82ae7d2ad40c8671dbd05d30e8ebad9c640c0c12",
+    "sourceSha256": "6db8a8e45c0d42b110b1bfd9c11269cca9d51a1c83bfe3e29cbda0f3b71165df"
+  },
+  "Folded": {
+    "title": "Folded Towel",
+    "author": "Nicothin",
+    "source": "https://sketchfab.com/models/c5f9e72edf7d4b5eaa2ec9b95c3b099d",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "调整尺寸及朝向，保留折叠结构与格纹，适配布料颜色，WebP 与 Meshopt 压缩。",
+    "sha256": "858e6118fcdea5c6c0a6fe10df6668feb9bcd111d775461a02467d05e80b4e23",
+    "sourceSha256": "400ddec3a94795e5231057077b70a0470d4ee93efbcf14e707fd0be46a14d8b9"
   }
 }
