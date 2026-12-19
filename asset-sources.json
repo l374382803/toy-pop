@@ -294,5 +294,68 @@
     "changes": "拆分房间、窗、书架、盆栽和灯，调整尺寸和材质。",
     "sha256": "5a1329a4567df594a8caa799506351cdef7af53dbf9ac73044fe7772521271fb",
     "sourceSha256": "e0a26985469eae466cd88579ed7498e83cda7b7a10f183bf3faf8be6c926a1f0"
+  },
+  "Kitchen": {
+    "title": "Kitchen Stylized",
+    "author": "Vladyslav Holhanov",
+    "source": "https://sketchfab.com/3d-models/kitchen-stylized-06c98c98ba604ff7b22a9c98a4a6ae64",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "拆分冰箱、备餐柜和橱柜，调整橱柜布局、材质和配色，移除环境和其余物件。使用 Meshopt 压缩。",
+    "sha256": "00258ca9e8aca6d294e6fede052c04ae81b74d1e9732fc78f1a24dafb7571636",
+    "sourceSha256": "51843c59ceea90eec530c97c304069f0e9f5a4ca888b5be5c1244a05b0bdd48c"
+  },
+  "Dining": {
+    "title": "Table & Chair Sets",
+    "author": "everycraft",
+    "source": "https://sketchfab.com/3d-models/table-chair-sets-15b4b4e0159a4cbcb71165d9561195ea",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "保留餐桌和四把椅子，调整座距和高度，改成奶油色、薄荷绿和珊瑚粉。使用 Meshopt 压缩。",
+    "sha256": "473f7d7a49ff5767dbbb5fbce1558d059a6d4c54b9cb4bae12babad35acadb33",
+    "sourceSha256": "3f08657de737027d682ade5ab03634290f764dee1a33bf764ea5ef46a2de94ce"
+  },
+  "Crockery": {
+    "title": "Kitchen set",
+    "author": "Blaž Mraz",
+    "source": "https://sketchfab.com/3d-models/kitchen-set-5b08596fac96400a93071791bb5cc93b",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "提取木碗、苹果、杯子和叠盘，调整尺寸与配色。使用 Meshopt 压缩。",
+    "sha256": "a1249d11c48cb7f13a823a646b63d7ee7da4b9f8cb56fba42ef50b73ca256775",
+    "sourceSha256": "2da369d4fd49da8001397728694b7748298f6ba5e1b25564869d51272007ebfa"
+  },
+  "Bathroom": {
+    "title": "Cartoon bathroom",
+    "author": "Yuliya",
+    "source": "https://sketchfab.com/models/dcb7185ebd334b64ab793dcc6bc7aa4c",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "分离洗手台、柜架、地垫、挂巾和瓷砖，保留手绘纹理，转换受光材质，WebP 与 Meshopt 压缩。",
+    "sha256": "248be745d4b79fabe7583ce330fb28bda8941cd02c03eb89727d8913be438a46",
+    "sourceSha256": "5613f2042ad8d1f1b1532de62234d34d6fe6087540b93923af55f7f5a91e70cd"
+  },
+  "Tub": {
+    "title": "Classic Bathtub",
+    "author": "RenderArteStudio",
+    "source": "https://sketchfab.com/models/7427e2c0c32c44b89deb058f6583742a",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "合并原白瓷缸与金脚网格，调整反射与原点，Meshopt 压缩。",
+    "sha256": "05a5fe369588ff9a48e14b90c564d045a998ec19e1d07ce1cc4f4a2ad0198f00",
+    "sourceSha256": "0e41e0a45b532b4db7073c9817c98fed7d4c8defe88b249392a3577505ff5e52"
+  },
+  "Washer": {
+    "title": "[Stylized] Washing machine",
+    "author": "metrosp",
+    "source": "https://sketchfab.com/models/5ee9aa73c0344183ac2b14355b32e5ed",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "合并滚筒、机身和舱门，调整朝向与玻璃材质，WebP 与 Meshopt 压缩。",
+    "sha256": "d9b0bd73fae774639b5a3e14505ae638f48258b5d3de7c3c95bcd1f4cd92b488",
+    "sourceSha256": "6db8a8e45c0d42b110b1bfd9c11269cca9d51a1c83bfe3e29cbda0f3b71165df"
+  },
+  "Pancakes": {
+    "title": "Handpainted Pancake",
+    "author": "Cozygon",
+    "source": "https://sketchfab.com/models/c53ff2c38f6944d38ef691f50de62c37",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "保留原手绘松饼及蜂蜜模型，运行时调整尺寸并配合进餐动作。",
+    "sha256": "7d7647aea6fcfd0483554a96fca2bf1a5c916607ea8c0851ef0e96da492d033e",
+    "sourceSha256": "7d7647aea6fcfd0483554a96fca2bf1a5c916607ea8c0851ef0e96da492d033e"
   }
 }
