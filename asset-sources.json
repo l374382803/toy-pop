@@ -249,5 +249,50 @@
     "changes": "合并甜点柜台、陈列架和店员，调整比例和材质。",
     "sha256": "26c34c9bb1704f8586e65490892efdba24e9aa21c9f9d1d912d73ca39c4a65b9",
     "sourceSha256": "df9fd66bdf8a681e2c675c0e9a85446a6cf9e79f531f44792bbf9a2571203956"
+  },
+  "Sofa": {
+    "title": "Toon Sofa",
+    "author": "Habib Siddick",
+    "source": "https://sketchfab.com/models/2258ad546c434096aab2822b8cf4cf27",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "保留圆垫和扶手，合并网格，调整布料色。",
+    "sha256": "a3139cd67379f9316b59ab83215e0d2822826469e76b4673897eff18754ed83a",
+    "sourceSha256": "2c6c0f7cd2b14e20c726e27c0c5cac9b92aec4a5df252463e5542f1e60fdb2f4"
+  },
+  "Bed": {
+    "title": "Bed Cartoon",
+    "author": "Fanck Herve ASSOUMOU",
+    "source": "https://sketchfab.com/models/3232c3eec8ed4c6493e5f1ff32ee126c",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "保留原被褥、枕头和床架，调整配色。",
+    "sha256": "2f5de47f6f84b88dfff97b4641080c8d3478ddc5217f8c16d1c4d00723283c1a",
+    "sourceSha256": "01a5436839ea23ba74a85440d8bdd968818f83ea7924bff3d83e6d29bf15c4c4"
+  },
+  "Armchair": {
+    "title": "Cute Little Armchair for Kid - KC002 3D Model",
+    "author": "Phuc Nguyen",
+    "source": "https://sketchfab.com/models/c9c5648e16fa4ce18b80499ad8f4d277",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "合并网格，缩小纹理并压缩漫反射贴图。",
+    "sha256": "edee94ce80f3cd140dcd08f60cac4a6fa5cf216aff85c90d5e33d9cf35ec3d5a",
+    "sourceSha256": "c25bcfe8e9a1300b8ac5f2fea3ac75246ea96a78f7c3696d5867f17c2c6997cb"
+  },
+  "TV": {
+    "title": "Tiny Isometric Living Room",
+    "author": "alanclone1121",
+    "source": "https://sketchfab.com/models/e6cc1e2bf9a64993867edc09c74449d9",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "提取地毯、电视、矮柜，调整材质和比例。",
+    "sha256": "aa7541e3e77ee86f0f7eab86a4afe3b7f7d1db5c7442cb17787814b2f61f44a1",
+    "sourceSha256": "81f03fd0b107efe1e7912e92a6552c147da60384948ff6ecaa1d5f37932679d8"
+  },
+  "Lounge": {
+    "title": "Cat-Lover Girls Room",
+    "author": "mysticalzelda",
+    "source": "https://sketchfab.com/models/c5d4f2ddb8644180bfbfe2a7a5dab9c2",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "拆分房间、窗、书架、盆栽和灯，调整尺寸和材质。",
+    "sha256": "5a1329a4567df594a8caa799506351cdef7af53dbf9ac73044fe7772521271fb",
+    "sourceSha256": "e0a26985469eae466cd88579ed7498e83cda7b7a10f183bf3faf8be6c926a1f0"
   }
 }
