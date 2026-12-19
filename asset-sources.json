@@ -210,8 +210,8 @@
     "author": "3d.xyz",
     "source": "https://sketchfab.com/models/083804b02304412cbc2aef6c28bed357",
     "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
-    "changes": "拆分轮架、轮辐和座舱，调整入口、材质和乘坐动画。",
-    "sha256": "a9a3d20eb749ec9d0ac5b2cf1f03ba534740c9561339f7252020bae853a5bcd9",
+    "changes": "拆分轮盘和座舱，调整座垫、双侧支撑、横轴和顶篷，添加灯饰与独立乘坐动画。",
+    "sha256": "7f4fcd83ebf2c5c6fabf08556021b66b910148a8edfbae68c53a792a734139d8",
     "sourceSha256": "c77bdf3fc209ecb3df70922e81a1fe38cb27efa58a5292935be06137f1d9c18a"
   },
   "Hall": {
@@ -231,5 +231,23 @@
     "changes": "提取上层图书馆和天球仪，合并网格，调整纹理、照明和旋转动画。",
     "sha256": "d09500e10fa4c45b13e1127ed6c37bd7f3884f5544a1eb249ec508b40f12424a",
     "sourceSha256": "cb09b3f719889d1dd81399bbce65445c25e3bab9c203e155d08050eaa95ab940"
+  },
+  "Garden": {
+    "title": "candy island",
+    "author": "Sami_Waiba",
+    "source": "https://sketchfab.com/models/0f51283fff9e459ea2cbad306e206ad8",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "保留彩虹、云和糖果岛，清理中央通道，适配空中花园。",
+    "sha256": "8c6a9396588e45f6410253d7b837ab6b302b678f095019f936c86d8413dfd9d0",
+    "sourceSha256": "40c4cb1f799730d46ea4427355a75107dcb14636bc18b4ff3f642dc4c90259d6"
+  },
+  "Bakery": {
+    "title": "🎂Pawtisserie 🎂",
+    "author": "LeafChan",
+    "source": "https://sketchfab.com/models/b8f0a9f2d01f4e609b84b2d787d96211",
+    "license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "合并甜点柜台、陈列架和店员，调整比例和材质。",
+    "sha256": "26c34c9bb1704f8586e65490892efdba24e9aa21c9f9d1d912d73ca39c4a65b9",
+    "sourceSha256": "df9fd66bdf8a681e2c675c0e9a85446a6cf9e79f531f44792bbf9a2571203956"
   }
 }
