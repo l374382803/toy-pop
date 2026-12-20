@@ -64,45 +64,83 @@
         ? '正在点亮广场…'
         : '广场资源   ' + (bytes / 1048576).toFixed(1) + ' / ' + (total / 1048576).toFixed(1) + ' MB';
   };
+  // Keep a browser connection free for the engine and player actions.
+  // A counter can use several packs. Only start an idle timer when it has
+  // a slot, never while the request is still waiting for other scenery.
+  const pending = [];
+  let active = 0;
+  function drain() {
+    while (pending.length && active < (pending[0].priority === 0 ? 5 : 4)) {
+      active++;
+      pending.shift().start();
+    }
+  }
+  function acquire(priority) {
+    return new Promise((start) => {
+      pending.push({ priority, start });
+      pending.sort((a, b) => a.priority - b.priority);
+      drain();
+    });
+  }
   async function getPart(key, early, group) {
-    const ctrl = new AbortController();
-    // Bound an idle request, not a slow connection that is still delivering data.
-    let timeout;
-    const watch = () => {
-      clearTimeout(timeout);
-      timeout = setTimeout(() => ctrl.abort(), 22000);
-    };
-    watch();
-    try {
-      const r = await fetch('./packs/' + key + '.pack', {
-        cache: 'force-cache',
-        priority: early || /^(Gacha|Street|PlazaInfo|SoundBank)/.test(group) ? 'high' : 'auto',
-        signal: ctrl.signal,
-      });
-      if (!r.ok) throw Error('HTTP ' + r.status);
-      if (!r.body?.getReader) {
-        const chunk = await r.blob();
+    const priority =
+      early || /^(Gacha|Street|PlazaInfo|SoundBank)/.test(group)
+        ? 0
+        : /^(Parlor|Sweets|Chute|Carousel|Castle)/.test(group)
+          ? 2
+          : 1;
+    // Count a retried range only once. Preserve a monotonic launch bar.
+    let reported = 0;
+    for (let attempt = 0; ; attempt++) {
+      await acquire(priority);
+      const ctrl = new AbortController();
+      let timeout;
+      let received = 0;
+      const watch = (size = 0) => {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => ctrl.abort(), 22000);
         if (early) {
-          bytes += chunk.size;
-          progress();
+          received += size;
+          if (received > reported) {
+            bytes += received - reported;
+            reported = received;
+            progress();
+          }
         }
-        return chunk;
-      }
-      const reader = r.body.getReader(),
-        chunks = [];
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
+      };
+      try {
         watch();
-        if (early) {
-          bytes += value.byteLength;
-          progress();
+        const r = await fetch('./packs/' + key + '.pack', {
+          cache: 'force-cache',
+          priority: priority === 0 ? 'high' : priority === 2 ? 'low' : 'auto',
+          signal: ctrl.signal,
+        });
+        if (!r.ok) throw Error('HTTP ' + r.status);
+        if (!r.body?.getReader) {
+          const chunk = await r.blob();
+          watch(chunk.size);
+          return chunk;
         }
-        chunks.push(value);
+        const reader = r.body.getReader();
+        const chunks = [];
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          watch(value.byteLength);
+          chunks.push(value);
+        }
+        return new Blob(chunks);
+      } catch (error) {
+        // A phone switching Wi-Fi can invalidate a perfectly healthy URL.
+        // Retry transient I/O once before falling back to the original files.
+        // A missing or corrupt pack still goes straight to the originals.
+        if (attempt || !(error instanceof TypeError || ctrl.signal.aborted)) throw error;
+      } finally {
+        clearTimeout(timeout);
+        active--;
+        drain();
       }
-      return new Blob(chunks);
-    } finally {
-      clearTimeout(timeout);
+      await new Promise((resolve) => setTimeout(resolve, 350));
     }
   }
   if (supported)

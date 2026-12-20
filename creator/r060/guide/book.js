@@ -55,9 +55,22 @@ function photograph(id, shots, label, start = 0) {
   function photo(k) {
     const [filename, caption] = shots[k];
     const img = new Image();
-    img.src = './screens/' + filename;
     img.alt = label + '的实机画面' + (caption ? '，' + caption : '');
-    img.onerror = () => (screen.textContent = '图片暂时没加载好，点此重试');
+    // Never let a late error from a previous selection replace a new photo.
+    const src = './screens/' + filename;
+    let retry = true;
+    img.onerror = () => {
+      if (!screen.contains(img)) return;
+      if (!retry) {
+        screen.textContent = '图片暂时没加载好，点此重试';
+        return;
+      }
+      retry = false;
+      setTimeout(() => {
+        if (screen.contains(img)) img.src = src + '?retry=1';
+      }, 350);
+    };
+    img.src = src;
     screen.setAttribute('aria-label', '放大' + img.alt);
     screen.classList.toggle(
       'tall',
