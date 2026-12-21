@@ -1,0 +1,673 @@
+'use strict';
+const $ = (name) => document.getElementById(name);
+const book = window.travelBook;
+const archivePhotos = {"box.jpg":"../../r0100/guide/screens/box.jpg","calendar.jpg":"../../r0100/guide/screens/calendar.jpg","clear.png":"../../r0100/guide/screens/clear.png","decoration.jpg":"../../r0100/guide/screens/decoration.jpg","event.jpg":"../../r0100/guide/screens/event.jpg","festival.png":"../../r0100/guide/screens/festival.png","forge.jpg":"../../r0100/guide/screens/forge.jpg","full.png":"../../r0100/guide/screens/full.png","gift-book.jpg":"../../r0100/guide/screens/gift-book.jpg","gift-fly.jpg":"../../r0100/guide/screens/gift-fly.jpg","gift-open.jpg":"../../r0100/guide/screens/gift-open.jpg","gift-pass.jpg":"../../r0100/guide/screens/gift-pass.jpg","gift-sign.jpg":"../../r0100/guide/screens/gift-sign.jpg","home-book.jpg":"../../r0100/guide/screens/home-book.jpg","home-events.jpg":"../../r0100/guide/screens/home-events.jpg","home-main.jpg":"../../r0100/guide/screens/home-main.jpg","home-pet.jpg":"../../r0100/guide/screens/home-pet.jpg","home-play.jpg":"../../r0100/guide/screens/home-play.jpg","home-store.jpg":"../../r0100/guide/screens/home-store.jpg","hub.jpg":"../../r0100/guide/screens/hub.jpg","invite.jpg":"../../r0100/guide/screens/invite.jpg","letter.jpg":"../../r0100/guide/screens/letter.jpg","map.jpg":"../../r0100/guide/screens/map.jpg","missing.jpg":"../../r0100/guide/screens/missing.jpg","new.jpg":"../../r0100/guide/screens/new.jpg","pass.jpg":"../../r0100/guide/screens/pass.jpg","placed.jpg":"../../r0100/guide/screens/placed.jpg","play-board.jpg":"../../r0100/guide/screens/play-board.jpg","play-clear.jpg":"../../r0100/guide/screens/play-clear.jpg","play-pause.jpg":"../../r0100/guide/screens/play-pause.jpg","play-retry.jpg":"../../r0100/guide/screens/play-retry.jpg","play-stock.jpg":"../../r0100/guide/screens/play-stock.jpg","play-tool.jpg":"../../r0100/guide/screens/play-tool.jpg","plaza.jpg":"../../r0100/guide/screens/plaza.jpg","records.png":"../../r0100/guide/screens/records.png","revealed.jpg":"../../r0100/guide/screens/revealed.jpg","rewards.png":"../../r0100/guide/screens/rewards.png","soda.jpg":"../../r0100/guide/screens/soda.jpg","street-box.jpg":"../../r0100/guide/screens/street-box.jpg","street-confirm.jpg":"../../r0100/guide/screens/street-confirm.jpg","street-event.jpg":"../../r0100/guide/screens/street-event.jpg","street-forge.jpg":"../../r0100/guide/screens/street-forge.jpg","street-gallery.jpg":"../../r0100/guide/screens/street-gallery.jpg","street-guide.jpg":"../../r0100/guide/screens/street-guide.jpg","street-map.jpg":"../../r0100/guide/screens/street-map.jpg","street-night.jpg":"../../r0100/guide/screens/street-night.jpg","street-pass.jpg":"../../r0100/guide/screens/street-pass.jpg","street-post.jpg":"../../r0100/guide/screens/street-post.jpg","street-prize.jpg":"../../r0100/guide/screens/street-prize.jpg","street-rank.jpg":"../../r0100/guide/screens/street-rank.jpg","street-snow.jpg":"../../r0100/guide/screens/street-snow.jpg","street-square.jpg":"../../r0100/guide/screens/street-square.jpg","street-swing.jpg":"../../r0100/guide/screens/street-swing.jpg","street-wishes.jpg":"../../r0100/guide/screens/street-wishes.jpg","wishes.jpg":"../../r0100/guide/screens/wishes.jpg"};
+const show = (id, selected) => {
+  [...$(id).children].forEach((button, index) =>
+    button.setAttribute('aria-pressed', String(index === selected)),
+  );
+};
+function menu(id, items, choose) {
+  const root = $(id);
+  root.replaceChildren();
+  for (const [i, name] of items.entries()) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = name;
+    b.addEventListener('click', () => {
+      show(id, i);
+      choose(i);
+    });
+    root.append(b);
+  }
+}
+const cinema = $('cinema'),
+  player = cinema.querySelector('video');
+for (const id of ['reel', 'fieldReel', 'deliveryReel', 'firstReel'])
+  $(id).addEventListener('click', (e) => {
+    if (!cinema.showModal || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    cinema.querySelector('a').href = e.currentTarget.href;
+    player.setAttribute(
+      'aria-label',
+      id === 'firstReel'
+        ? '首次闯关、补货、返回首页签到领券、打开盲盒和喂食'
+        : id === 'reel'
+          ? '主界面选关、底栏、开盒和玩具屋抱抱、抛球'
+          : id === 'deliveryReel'
+            ? '小火车加载、领取盲盒券、道具入账、拆礼盒、进入关卡和退出'
+            : '首关目标、挥锤、暂停、补货、收集、过关结算、换锤与返回',
+    );
+    cinema.showModal();
+    player.src = e.currentTarget.href;
+    player.play().catch(() => {
+      /* Native controls handle a blocked autoplay. */
+    });
+  });
+cinema.querySelector('button').onclick = () => cinema.close();
+cinema.onclick = (e) => {
+  if (e.target === cinema) cinema.close();
+};
+cinema.onclose = () => {
+  player.pause();
+  player.removeAttribute('src');
+  player.load();
+};
+const dialog = $('viewer');
+dialog.querySelector('button').onclick = () => dialog.close();
+dialog.onclick = (e) => {
+  if (e.target === dialog) dialog.close();
+};
+function photograph(id, shots, label, start = 0) {
+  const target = $(id);
+  const screen = document.createElement('button');
+  screen.className = 'screen';
+  target.replaceChildren(screen);
+  const other = document.createElement('div');
+  other.className = 'switch';
+  function photo(k) {
+    const [filename, caption] = shots[k];
+    const img = new Image();
+    img.alt = label + '的游戏画面' + (caption ? '，' + caption : '');
+    // Never let a late error from a previous selection replace a new photo.
+    const src = archivePhotos?.[filename] || './screens/' + filename;
+    let retry = true;
+    img.onerror = () => {
+      if (!screen.contains(img)) return;
+      if (!retry) {
+        screen.textContent = '图片暂时没加载好，点此重试';
+        return;
+      }
+      retry = false;
+      setTimeout(() => {
+        if (screen.contains(img)) img.src = src + '?retry=1';
+      }, 350);
+    };
+    img.src = src;
+    screen.setAttribute('aria-label', '放大' + img.alt);
+    screen.classList.toggle(
+      'tall',
+      filename.endsWith('.jpg') &&
+        id !== 'diary' &&
+        !['decoration.jpg', 'placed.jpg', 'revealed.jpg', 'letter.jpg', 'invite.jpg', 'missing.jpg'].includes(
+          filename,
+        ),
+    );
+    screen.replaceChildren(img);
+    screen.onclick = () => {
+      if (!img.naturalWidth) return photo(k);
+      const large = dialog.querySelector('img');
+      large.alt = img.alt;
+      large.src = img.src;
+      dialog.showModal();
+    };
+    [...other.children].forEach((el, i) => el.setAttribute('aria-pressed', String(k === i)));
+  }
+  if (shots.length > 1) {
+    shots.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.textContent = s[1];
+      b.onclick = () => photo(i);
+      other.append(b);
+    });
+    target.append(other);
+  }
+  photo(start);
+}
+const steps = [
+  ['开始闯关', '点金色按钮进第 1 关。开场先看上方要收集的三种玩具。', 'first-start.jpg'],
+  ['挥锤补货', '点独角兽挥锤。金色罩子要多敲一下，目标不够就点右下角的箱子。', 'first-hammer.jpg'],
+  ['签到领券', '通关奖励会自动到账。点「返回」回首页，点左上方的签到领第一张盲盒券。', 'first-claim.jpg'],
+  ['打开盲盒', '从「去开盲盒」进入，点「用 1 张券开一盒」。重复款会换成星晶。', 'first-open.jpg'],
+  ['照顾伙伴', '点底栏「养成」选喂食，吃最喜欢的食物可以多加亲密度。已经吃饱可以摸摸头。', 'first-meal.jpg'],
+  [
+    '看懂红点',
+    '有券时商城和盲盒会亮红点。新入住或还没看过的特别款，点开对应的图鉴详情就能消除。',
+    'first-dots.jpg',
+  ],
+];
+stepMenu('steps', steps, (i) => photograph('stepImage', [[steps[i][2]]], steps[i][0]), 0);
+const routes = [
+  ['商城', '选盲盒、锤子工坊或特别收藏。想让角色走到摊位前，点玩具街。', 'home-store.jpg'],
+  ['养成', '喂食、洗澡、陪玩，训练技能，选好出战的搭档。', 'home-pet.jpg'],
+  ['玩具屋', '用摇杆靠近伙伴，抱起来或抛球。点「游乐」去坐摩天轮，点「玩具客厅」回家。', 'home-play.jpg'],
+  ['活动', '首次签到可领盲盒券。这里也能参加本周挑战、做每日任务和查看通行证。', 'home-events.jpg'],
+  ['图鉴', '看谁已经入住，拖动旋转 3D 玩具，查看特别款。', 'home-book.jpg'],
+];
+const destination = (i) => photograph('routeImage', [[routes[i][2]]], routes[i][0]);
+stepMenu('routes', routes, destination, 2);
+const parcels = [
+  ['签到领券', '点「领取今日礼物」。第一天会收到一张盲盒券和通行证经验。', 'gift-sign.jpg'],
+  ['送到资源栏', '点一下奖励卡可以加快收取。平时没显示的资源，会临时多一行。', 'gift-fly.jpg'],
+  ['掀开盒盖', '点「用 1 张券开一盒」。有券时优先用券。开盒途中轻触就能提前揭晓。', 'gift-open.jpg'],
+  ['收进图鉴', '新款会飞向收藏册，可以拖动旋转 3D 玩具。抽到重复款会得到两颗星晶。', 'gift-book.jpg'],
+  ['一次领多份', '活动里的星愿通行证可以一键领取已达标的各档奖励，同类物品会合并。', 'gift-pass.jpg'],
+];
+const parcelView = (i) => photograph('parcelImage', [[parcels[i][2]]], parcels[i][0]);
+function stepMenu(id, rows, render, initial) {
+  menu(
+    id,
+    rows.map(
+      ([title, body], i) =>
+        '<span class="num">' +
+        (i + 1) +
+        '</span><span><strong>' +
+        title +
+        '</strong><small>' +
+        body +
+        '</small></span>',
+    ),
+    render,
+  );
+  show(id, initial);
+  render(initial);
+}
+stepMenu('parcels', parcels, parcelView, 2);
+const roundViews = [
+  ['拿起锤子', '右上角可暂停。首关不限时，试试把金色罩子敲破，再补一锤。', 'play-board.jpg'],
+  [
+    '中途休息',
+    '点音量图标切换音效。在这里可以看还需收集几只、剩余锤数和助战能力。点继续或右上角的叉回到原来的动作。',
+    'play-pause.jpg',
+  ],
+  ['点礼盒补货', '盘面最多容纳十只玩具。礼盒上的数字是库存，目标没出现时别忘了开箱。', 'play-stock.jpg'],
+  ['再试一次', '锤子用完或倒计时结束时，看清差哪几只再重试。之前敲碎的玩具已经记入图鉴。', 'play-retry.jpg'],
+  [
+    '拿到星章',
+    '通关得一枚，至少剩 5 锤和打出 3 连击各得一枚。点击成绩看通行证，或直接去养成。',
+    'play-clear.jpg',
+  ],
+  [
+    '换一把锤子',
+    '点关内金币栏的加号，购买或装备已有的锤子。本局换色，强化过的能力从下一局开始生效。',
+    'play-tool.jpg',
+  ],
+];
+const roundView = (i) => photograph('roundImage', [[roundViews[i][2]]], roundViews[i][0]);
+stepMenu('rounds', roundViews, roundView, 4);
+
+const trip = [
+  [
+    '找出它的心愿',
+    '在商城打开「特别收藏」，切到「隐藏」，点独角兽。除了入住，它想去星灯湖畔，那里第 7、8 关的星章可以合计。',
+    'missing.jpg',
+  ],
+  [
+    '约上桃桃猪',
+    '轻点「去旅行」，邮册已经选好了目的地和独角兽。再点桃桃猪，两位朋友就能一起出发。',
+    'invite.jpg',
+  ],
+  [
+    '收一张合照',
+    '短途旅行 9 秒寄来明信片，21 秒回家。合照记住出发时的衣服，同行的朋友会带回两样当地礼物。',
+    'letter.jpg',
+  ],
+  [
+    '揭晓「逐星使者」',
+    '入住、旅行、星章三个条件全亮了。回到收藏册揭晓隐藏款，拖动可以旋转它，轻点能和它打招呼。',
+    'revealed.jpg',
+  ],
+  [
+    '穿上新衣，摆进客厅',
+    '选择「给它穿上」，再点「摆进客厅」，拖动摆件找到合适的位置后保存。照片上的它还是那天出发的模样。',
+    'placed.jpg',
+  ],
+];
+const scene = (i) => photograph('diary', [[trip[i][2]]], trip[i][0]);
+menu(
+  'scenes',
+  trip.map(
+    ([title, body], i) =>
+      '<span class="num">' +
+      (i + 1) +
+      '</span><span><strong>' +
+      title +
+      '</strong><small>' +
+      body +
+      '</small></span>',
+  ),
+  scene,
+);
+show('scenes', 0);
+scene(0);
+const systems = [
+  [
+    '玩具屋',
+    '玩具屋 → 玩具客厅 → 布置客厅',
+    '给喜欢的玩具留个位置',
+    '客厅、餐厅、厨房和浴室都能摆家具、旅途特产和特别款。点「保存」记住布置，在日记里看伙伴离线时的生活。',
+    '玩具会自己做饭、洗衣、玩耍和休息。去广场抱起它、抛球、和它一起坐摩天轮，还能邀请伙伴出门旅行。',
+    '每种特别款只能摆一件。想搬到另一间房，先在原房间收起。穿戴和陈列可以同时进行。',
+    [
+      ['placed.jpg', '客厅'],
+      ['decoration.jpg', '布置'],
+      ['street-square.jpg', '广场'],
+    ],
+  ],
+  [
+    '玩具图鉴',
+    '主界面 → 图鉴 → 特别收藏',
+    '一种玩具，几种故事',
+    '同种玩具敲碎 3 只就能入住。伙伴养成里可以喂食、洗澡、陪玩、升级技能。亲密度提高后会读到它的新故事。',
+    '常规款可以靠敲碎数量或亲密等级解锁。另外有 8 款汽水、8 款旅行隐藏、4 款庆典纪念，获得后能旋转查看 3D 实物。',
+    '开出特别款就能把它摆进客厅，接回对应伙伴后还能给它换装。',
+    [
+      ['soda.jpg', '汽水款'],
+      ['revealed.jpg', '隐藏款'],
+      ['festival.png', '纪念款'],
+    ],
+  ],
+  [
+    '锤子工坊',
+    '商城 → 锤子工坊',
+    '先试挥，再决定升级哪把',
+    '莓果红延长连击窗口，海盐蓝延长冰冻减速，葡萄紫在连击后返 1 锤，星空黑在第一次补货时减速。',
+    '红锤免费，蓝、紫、黑锤分别花 40、80、120 金币。升级一阶需要 40 金币和 2 星糖，二阶再花 100 金币和 5 星糖。',
+    '能力从下一局开始生效。伙伴和锤子各有一个位置，可以一起带上。',
+    [
+      ['street-swing.jpg', '试锤'],
+      ['forge.jpg', '工坊详情'],
+      ['full.png', '彩虹锤光'],
+    ],
+  ],
+  [
+    '玩具盲盒',
+    '商城 → 玩具盲盒机',
+    '开一盒汽水玩具',
+    '先用盲盒券，没有券时可确认用 60 金币开一盒。普通抽取时每款概率都是 12.5%。重复款给 2 星晶，连续重复两次后，下一盒从缺款中等概率抽取。',
+    '在特别收藏里用 6 颗星晶自选一个未拥有的汽水款。全部集齐后停止抽取，多余的券和星晶可换星糖。',
+    '第一次签到就能拿到一张券。没有付费入口。',
+    [
+      ['street-box.jpg', '盲盒机'],
+      ['new.jpg', '揭晓'],
+      ['soda.jpg', '兑换'],
+    ],
+  ],
+  [
+    '闯关地图',
+    '主界面 → 地图',
+    '从樱花小站到星灯湖畔',
+    '四站各有两关，普通关通关后解锁对应精英关。每关有三枚星章，分别看通关、剩下至少 5 锤、达到 3 连击。这三件事允许分开完成。',
+    '同一站拿到 4 枚星章，点地名领 1 张盲盒券和 2 颗星糖。还可以带喜欢这里的玩具旅行，解开隐藏款线索。',
+    '地图星章永久保留。它与城堡内用于开房间的探索星星分别计算。',
+    [
+      ['map.jpg', '路线'],
+      ['missing.jpg', '收藏线索'],
+    ],
+  ],
+  [
+    '每日任务',
+    '活动 → 每日任务',
+    '先看看今天谁想一起玩',
+    '三条每日心愿会轮换。照料、敲碎玩具、出门旅行等行动都会在对应任务中累计。完成后点领取，再拿今天的心愿礼。',
+    '与「伙伴养成 → 心愿」共用进度和奖励。在同一页切换「成长成就」，还能查看长期目标。',
+    '每日心愿按设备当地日期更新。心愿礼和七日签到是两份独立奖励。',
+    [
+      ['street-wishes.jpg', '今日心愿'],
+      ['wishes.jpg', '任务详情'],
+      ['street-post.jpg', '心愿邮筒'],
+    ],
+  ],
+  [
+    '七日签到',
+    '活动 → 七日签到',
+    '漏签也能慢慢集齐',
+    '每天手动领一次，每次加 5 通行证经验。中途少来一天，下次从没领过的那格继续。第七次领到两张券，然后开启下一轮。',
+    '一轮合计有 3 张盲盒券、70 金币、10 颗星糖、2 颗星晶和 35 经验。',
+    '连续到访天数另有用途，会给每日心愿礼增加星糖。',
+    [
+      ['calendar.jpg', '签到'],
+      ['street-confirm.jpg', '用券'],
+    ],
+  ],
+  [
+    '排行榜',
+    '主界面 → 排行',
+    '把最满意的一局发给朋友',
+    '普通和精英通关后，分别比较积分、连击和关卡进度。各榜保留本机最好的五局。好友比较可容纳 12 位朋友。',
+    '点「复制挑战链接」或导出战绩文件。对方确认后就能加入比较，点记录可挑战同一关。分享的只有随机编号、头像和三项最佳成绩。',
+    '这是好友之间的离线比较。没有全服名次、服务器核验和排名奖励。',
+    [['records.png', '最佳战绩']],
+  ],
+  [
+    '限时活动',
+    '活动 → 每周特别关',
+    '每周五换一场庆典',
+    '带上搭档和锤子，在 75 秒、26 锤内收齐三类目标，每类 4 只。第一次通关领 25 金币和 2 星糖，完成本周加挑战再领 1 张券。',
+    '一周过关 3 次，且至少有一局达成加挑战，就能领本期纪念款。返场时已经拥有的款式改发 3 星晶。',
+    '活动计入每日通关，主线关卡进度和排行榜单独保留。换周会自动补发达标未领的礼物。',
+    [
+      ['event.jpg', '本周玩法'],
+      ['rewards.png', '三档奖励'],
+      ['clear.png', '通关'],
+    ],
+  ],
+  [
+    '通行证',
+    '活动 → 星愿通行证',
+    '给挥锤添一道彩虹',
+    '28 天一季，12 阶全部免费。普通通关加 10 经验，精英和活动通关各加 15，签到和当天第一趟准时归来的旅程各加 5。',
+    '每 20 点经验升一阶。满阶后在工坊切换彩虹锤光。特效永久保留，再次满阶改发 6 星晶。',
+    '换季前忘记领取的已达标奖励会自动补发。没有达到的档位不会补发。',
+    [
+      ['pass.jpg', '本季'],
+      ['full.png', '末阶'],
+    ],
+  ],
+];
+function topic(i) {
+  const [system, where, title, first, second, note, steps] = systems[i];
+  $('detail').innerHTML =
+    '<p class="location">' +
+    where +
+    '</p><h3>' +
+    title +
+    '</h3><p>' +
+    first +
+    '</p><p>' +
+    second +
+    '</p><p class="insight">' +
+    note +
+    '</p>';
+  photograph('sample', steps, system);
+}
+menu(
+  'topics',
+  systems.map((s) => s[0]),
+  topic,
+);
+show('topics', 0);
+topic(0);
+const labels = ['汽水款', '旅行隐藏款', '庆典纪念款'];
+function series(k) {
+  let ids = book.editions[k].map((v, i) => (v ? i : -1)).filter((n) => n >= 0);
+  const avatar = (id) => {
+    const index = k === 2 ? 16 + ids.indexOf(id) : k * 8 + id;
+    return (
+      '<span class="doll" aria-hidden="true" style="background-position:' +
+      ((index % 4) * 100) / 3 +
+      '% ' +
+      Math.floor(index / 4) * 25 +
+      '%"></span>'
+    );
+  };
+  const names = ids.map(
+    (id) => avatar(id) + '<span>' + (k === 1 ? book.names[id] : book.editions[k][id]) + '</span>',
+  );
+  const choose = (n) => {
+    const id = ids[n],
+      toy = book.meet[id],
+      chapter = book.homeChapter[id];
+    const e = book.celebrations.find((item) => item.host === id);
+    const condition =
+      k === 0
+        ? '在盲盒机使用 1 张券或 ' +
+          book.boxCost +
+          ' 金币。想直接选它，也可以攒够 ' +
+          book.exchangeCost +
+          ' 颗星晶兑换。'
+        : k === 1
+          ? '接它回家，带它去一次' +
+            book.regions[chapter] +
+            '。再从第 ' +
+            (chapter * 2 + 1) +
+            '、' +
+            (chapter * 2 + 2) +
+            ' 关合计拿到 4 枚星章，就能在收藏册里揭晓。'
+          : '在「' + e.name + '」当周通关 3 次，至少有一局要做到「' + e.goal + '」并通关。';
+    $('label').innerHTML =
+      avatar(id) +
+      '<h3>' +
+      book.editions[k][id] +
+      '</h3><strong>' +
+      toy.name +
+      ' · ' +
+      labels[k] +
+      '</strong><p>' +
+      condition +
+      '</p><p>最早在第 ' +
+      toy.first +
+      ' 关遇见它。它喜欢' +
+      toy.food +
+      '，搭档技能是「' +
+      toy.skill +
+      '」。</p>';
+    if (k === 1) $('editions').children[n].classList.remove('veiled');
+  };
+  menu('editions', names, choose);
+  if (k === 1) [...$('editions').children].forEach((el) => el.classList.add('veiled'));
+  show('editions', 0);
+  choose(0);
+}
+menu('sets', labels, series);
+show('sets', 0);
+series(0);
+const plans = [
+  ['只打普通关', 24, 0, 0, 0, 0],
+  ['带上搭档', 8, 8, 0, 4, 4],
+  ['四周庆典', 4, 0, 12, 4, 0],
+];
+const rows = [
+  ['普通通关', 10, 120],
+  ['精英通关', 15, 120],
+  ['庆典通关', 15, 120],
+  ['签到天数', 5, 28],
+  ['有旅伴归来的天数', 5, 28],
+];
+const inputs = rows.map(([name, xp, max], i) => {
+  const block = document.createElement('div');
+  block.className = 'field';
+  block.innerHTML =
+    '<label for="n' +
+    i +
+    '">' +
+    name +
+    '<small>每' +
+    (i > 2 ? '天' : '局') +
+    ' +' +
+    xp +
+    '</small></label>' +
+    '<span class="stepper"><button aria-label="减少' +
+    name +
+    '">−</button><input id="n' +
+    i +
+    '" type="number" inputmode="numeric" min="0" max="' +
+    max +
+    '" step="1" value="0"><button aria-label="增加' +
+    name +
+    '">+</button></span>';
+  $('controls').append(block);
+  const input = $('n' + i);
+  const change = (by = 0) => {
+    input.value = bound(input, by);
+    compute();
+  };
+  input.oninput = () => compute();
+  input.onchange = () => change();
+  block.querySelectorAll('button').forEach((b, n) => (b.onclick = () => change(n ? 1 : -1)));
+  return input;
+});
+function bound(el, by = 0) {
+  return Math.max(0, Math.min(+el.max, Math.floor(Number(el.value) || 0) + by));
+}
+function compute() {
+  const v = inputs.map((el) => bound(el)),
+    [normal, hard, fest, days] = v;
+  show(
+    'plans',
+    plans.findIndex((item) => item.slice(1).every((x, i) => x === v[i])),
+  );
+  const max = book.tierSize * book.pass.length,
+    earned = v.reduce((s, n, i) => s + n * rows[i][1], 0),
+    xp = Math.min(earned, max);
+  const tier = Math.floor(xp / book.tierSize);
+  const prize = book.levelsOfPass.slice(0, tier);
+  for (let i = 0; i < days; i++) prize.push(book.calendar[i % 7]);
+  const total = (key) => prize.reduce((v, r) => v + (r[key] || 0), 0);
+  $('result').textContent = xp + ' / ' + max + ' 经验，' + (tier ? '达到第 ' + tier + ' 阶' : '还未升阶');
+  $('shortfall').textContent =
+    xp === max
+      ? '本季已满阶，可以领取彩虹锤光。'
+      : '还差 ' +
+        (max - xp) +
+        ' 经验。再过 ' +
+        Math.ceil((max - xp) / 10) +
+        ' 局普通关，或 ' +
+        Math.ceil((max - xp) / 15) +
+        ' 局精英或庆典关。';
+  $('earn').innerHTML = [
+    ['金币', (normal + fest) * 40 + hard * 60 + total('coins')],
+    ['星糖', (normal + fest) * 2 + hard * 4 + total('sugar')],
+    ['盲盒券', total('ticket')],
+    ['星晶', total('gem')],
+  ]
+    .map(([label, value]) => '<div><dt>' + label + '</dt><dd>' + value + '</dd></div>')
+    .join('');
+}
+function setPlan(i) {
+  plans[i].slice(1).forEach((v, k) => (inputs[k].value = v));
+  compute();
+}
+menu(
+  'plans',
+  plans.map((p) => p[0]),
+  setPlan,
+);
+setPlan(2);
+function gifts(title, unit, list) {
+  return (
+    '<h3>' +
+    title +
+    '</h3><ol>' +
+    list.map((gift, i) => '<li><span>' + (i + 1) + unit + '</span> ' + gift + '</li>').join('') +
+    '</ol>'
+  );
+}
+$('prizes').innerHTML = gifts('免费通行证', ' 阶', book.pass) + gifts('签到一轮', ' 天', book.signup);
+
+// The cropped map and the touch targets use the same 750-unit design
+// width as the live plaza. Photos come from the actual mobile build.
+const itinerary = [
+  [
+    '心愿邮筒',
+    -251,
+    -101,
+    '取一张免费券',
+    '点「今日签到」，第一天就有一张盲盒券。领到后点「去扭盲盒」，角色会直接走到机器前。',
+    '点红色邮筒翻看今天的心愿。前三封信都领完，再拆今天的心愿礼。',
+    [
+      ['street-post.jpg', '邮筒'],
+      ['street-wishes.jpg', '心愿'],
+    ],
+  ],
+  [
+    '玩具盲盒机',
+    -126,
+    339,
+    '拉下摇柄',
+    '轻点粉色机器，先看清要用的券或金币，再确认。扭蛋打开后，拖动玩具看一圈。',
+    '喜欢这一款就点「摆进客厅」。集齐整套以后，多余的券和星晶能在这里换星糖。',
+    [
+      ['street-box.jpg', '机器'],
+      ['street-confirm.jpg', '确认'],
+      ['street-prize.jpg', '开盒'],
+    ],
+  ],
+  [
+    '锤子工坊',
+    126,
+    339,
+    '听一声清脆的锤响',
+    '挑个颜色，点铁砧试挥。空手时可以看到手握住锤柄，抱着玩具时双手仍会托住它。',
+    '试锤免费。解锁或升级前能看到价格和效果，装备后下一局生效。',
+    [
+      ['street-forge.jpg', '工坊'],
+      ['street-swing.jpg', '试锤'],
+      ['street-night.jpg', '雨夜'],
+    ],
+  ],
+  [
+    '冒险地图车',
+    246,
+    107,
+    '摊开地图',
+    '点地图车挑一关，或点「开始闯关」接着上次的进度玩。',
+    '同一章积满 4 星，回车前领 1 张盲盒券和 2 颗星糖。',
+    [
+      ['street-map.jpg', '地图车'],
+      ['map.jpg', '选关'],
+    ],
+  ],
+  [
+    '星愿售票亭',
+    246,
+    -215,
+    '领取本季礼物',
+    '签到、闯关和每天的第一趟准时旅行都能积攒经验。每满 20 点就能来领一份礼物。',
+    '全部 12 阶都免费。上期达标却忘记领取的奖励会自动补发。',
+    [
+      ['street-pass.jpg', '售票亭'],
+      ['pass.jpg', '奖励'],
+    ],
+  ],
+  [
+    '玩具收藏车',
+    104,
+    -346,
+    '看一看橱窗里的新面孔',
+    '最近开出的汽水款会先摆在车上。点车或用箭头换一件，拖动旋转，点展品名查看详情。',
+    '伙伴入住、去过喜欢的地方、对应章节攒够 4 星，就能在这里领旅行款。',
+    [
+      ['street-gallery.jpg', '收藏车'],
+      ['street-snow.jpg', '雪夜'],
+      ['revealed.jpg', '隐藏款'],
+    ],
+  ],
+  [
+    '冠军领奖台',
+    -135,
+    -346,
+    '刷新个人纪录',
+    '点奖杯，看看积分、连击和闯关榜上的最佳成绩。也可以从这里再战一局。',
+    '导出战绩，朋友确认导入后就能一起比较。榜单保存在各自的浏览器里。',
+    [
+      ['street-rank.jpg', '领奖台'],
+      ['records.png', '战绩'],
+    ],
+  ],
+  [
+    '庆典木马',
+    -245,
+    152,
+    '赶上本周的庆典',
+    '走到旋转木马旁查看主题，带上伙伴和喜欢的锤子，开始限时挑战。',
+    '每周五换主题。过关三次，至少一次完成加挑战，就能领本期纪念款。',
+    [
+      ['street-event.jpg', '木马'],
+      ['event.jpg', '挑战'],
+    ],
+  ],
+];
+let stopIndex = 0;
+function stopAt(index) {
+  stopIndex = (index + itinerary.length) % itinerary.length;
+  const [place, , , title, body, note, images] = itinerary[stopIndex];
+  show('pins', stopIndex);
+  $('step').textContent = stopIndex + 1 + ' / ' + itinerary.length;
+  $('counter').innerHTML =
+    '<p class="location">' + place + '</p><h3>' + title + '</h3><p>' + body + '</p><p>' + note + '</p>';
+  photograph('kiosk', images, place);
+}
+for (const [i, [name, x, y]] of itinerary.entries()) {
+  const pin = document.createElement('button');
+  pin.type = 'button';
+  pin.title = name;
+  pin.setAttribute('aria-label', name);
+  pin.style.left = 50 + (x * 100) / 750 + '%';
+  pin.style.top = 50 - (y * 100) / 952 + '%';
+  pin.onclick = () => stopAt(i);
+  $('pins').append(pin);
+}
+$('before').onclick = () => stopAt(stopIndex - 1);
+$('after').onclick = () => stopAt(stopIndex + 1);
+stopAt(0);
