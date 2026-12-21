@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="主界面选关、签到、开盲盒，在玩具屋拥抱新伙伴，去玩具街试锤。翻看十项玩法和本季奖励。">
+<title>主界面与玩具屋 · 玩具砰砰屋</title>
+<link rel="icon" href="../icon.png">
+<link rel="preload" as="image" href="./screens/home-main.jpg">
+<link rel="stylesheet" href="./book.css">
+<script src="./data.js" defer></script><script src="./book.js?v=0100a" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">直接看正文</a>
+<header class="wrap nav">
+  <a href="#main" class="brand"><img src="../icon.png" alt="" width="44" height="44">玩具砰砰屋</a>
+  <nav aria-label="目录"><a href="#home">主界面</a><a href="#street">玩具街</a><a href="#story">伙伴旅行</a><a href="#book">玩法索引</a><a href="#shelf">特别收藏</a><a href="#season">赛季计划</a></nav>
+  <a class="action" href="../../?v=0100a">进入游戏</a>
+</header>
+<main id="main" class="wrap">
+<section class="cover">
+ <div class="copy">
+   <p class="overline">玩具砰砰屋 · 游玩手册</p>
+   <h1>今天和谁<br><em>一起玩</em></h1>
+   <p>点一下舞台上的独角兽，看看它还差几只就能入住。打完一关，去玩具屋抱抱它，再找好朋友传个球。</p>
+   <div class="actions"><a class="action" href="#home">看看五个入口</a><a href="#delivery">看领奖和开盒</a><a href="#round">看一局闯关</a></div>
+ </div>
+ <figure class="souvenir"><div class="photo">
+  <div class="snapshot"><img src="./screens/home-main.jpg" alt="主界面第一章樱花小站，小章鱼、独角兽和小恐龙在舞台上等你" width="780" height="1688" fetchpriority="high">
+  <a href="Lobby.mp4" id="reel" class="reel" aria-haspopup="dialog"><span aria-hidden="true"></span>看操作实录</a></div>
+  <figcaption>樱花小站 · 第 1 关</figcaption>
+ </div></figure>
+</section>
+<section id="home" class="spread">
+  <div class="narrative">
+    <h2>底下五个入口，先去哪儿</h2>
+    <p>横滑舞台或点箭头选关，点地图看星章和精英关。左右两排图标可收起。下面的按钮能预览每个入口打开后的画面。</p>
+    <div id="routes" class="choices" aria-label="预览首页入口"></div>
+    <p class="remark">点底栏可以直接切换栏目。左上角逐层返回。确认弹窗打开时，先取消或确认再切页。</p>
+  </div>
+  <figure class="frame" id="routeImage"></figure>
+</section>
+<section id="delivery" class="spread">
+  <div class="narrative">
+    <h2>第一张券，能开出谁</h2>
+    <p>从首页点「签到」，领到盲盒券后点「去开盲盒」。留意道具飞向哪里，图标跳一下就收好了。</p>
+    <div id="parcels" class="choices" aria-label="收取道具和开盲盒的步骤"></div>
+    <p class="remark"><a href="Delivery.mp4" id="deliveryReel" aria-haspopup="dialog">播放从加载到开盒的实录</a> · <a href="Delivery.mp4" download>下载竖屏视频</a></p>
+  </div>
+  <figure class="frame" id="parcelImage"></figure>
+</section>
+<section id="round" class="spread">
+  <div class="narrative">
+    <h2>从第一锤到下一关</h2>
+    <p>先看清三种目标，再点玩具或拖动左下角的锤子。上边的数字在玩具飞到时更新。点下方步骤，可以逐张看实玩画面。</p>
+    <div id="rounds" class="choices" aria-label="闯关和结算画面"></div>
+    <p class="remark"><a href="Field.mp4" id="fieldReel" aria-haspopup="dialog">播放一局完整实录</a> · <a href="Field.mp4" download>下载竖屏视频</a></p>
+  </div>
+  <figure class="frame" id="roundImage"></figure>
+</section>
+<section id="street">
+  <h2>点一块路牌，看看能玩什么</h2>
+  <p>在「商城 → 玩具街」点左边的「导览」，再点路牌，角色会沿着金色糖果走过去。也可以自己走到摊位前，等互动键出现。这里的地图能预览八处实景。</p>
+  <div class="promenade">
+    <div class="map-window">
+      <img src="./screens/street-guide.jpg" width="780" height="1688" alt="糖果广场俯视图，蓝点是玩家，红点代表可领奖励或有可用的盲盒券">
+      <div id="pins" role="group" aria-label="挑选地标"></div>
+    </div>
+    <div class="guide-note">
+      <div id="counter" class="page" aria-live="polite"></div>
+      <div class="tour-control"><button id="before" type="button">上一站</button><span id="step"></span><button id="after" type="button">下一站</button></div>
+    </div>
+    <figure class="frame" id="kiosk"></figure>
+  </div>
+  <p class="remark">用摇杆可以随时接管方向。想去摩天轮、城堡或滑梯，回到「玩具屋 → 游乐」。 <a href="../../r060/guide/Street.mp4">看往期玩具街实录</a> · <a href="../../r060/guide/Park.mp4">看往期收集实录</a></p>
+</section>
+<section id="story" class="spread">
+ <div class="narrative">
+  <h2>独角兽想去星灯湖畔</h2>
+  <p>先在第 1 关敲碎 3 只独角兽，让它入住。下面这趟旅行从一张已经拿到 4 枚湖畔星章的地图开始。</p>
+  <div id="scenes" class="choices" aria-label="跟着独角兽旅行"></div>
+  <p class="remark">画面来自竖屏浏览器试玩。点画面可放大。</p>
+ </div>
+ <figure class="frame" id="diary"></figure>
+</section>
+<section id="book">
+ <h2>十项玩法，去哪里找</h2>
+ <p>主界面能直接选关、查看任务和领奖。喜欢亲手操作的话，在「商城 → 玩具街」点路牌走到相应的摊位。</p>
+ <div class="directory">
+  <div id="topics" class="tabs" aria-label="十项玩法"></div>
+  <div id="detail" class="page" aria-live="polite"></div>
+  <figure class="frame" id="sample"></figure>
+ </div>
+</section>
+<section id="shelf">
+ <h2>挑一件想带回家的收藏</h2>
+ <p>汽水款、旅行隐藏款和每周纪念款都能陈列。伙伴入住后可以穿上同款，摆件仍留在家里。</p>
+ <div id="sets" class="row" aria-label="选择系列"></div>
+ <div class="collection">
+   <div class="tiles" id="editions"></div>
+   <div class="ticket" id="label" aria-live="polite"></div>
+ </div>
+</section>
+<section id="season">
+ <h2>离彩虹锤光还有几局</h2>
+ <p>一季 28 天，每 20 经验升一阶。试算从第一季、签到第 1 天开始。调整计划不会改变游戏存档。</p>
+ <div class="row" id="plans" aria-label="选择一份示例计划"></div>
+ <div class="calculator">
+   <div id="controls"></div>
+   <div class="bill" aria-live="polite"><h3 id="result"></h3><p id="shortfall"></p><dl id="earn"></dl><p class="remark">金币含通关、签到和通行证的基础奖励。星章、心愿、庆典额外礼物和各项花费另算。首次满阶领锤光，以后满阶改领 6 星晶。</p></div>
+ </div>
+ <details><summary>查看十二阶通行证和七日签到奖励</summary><div id="prizes"></div></details>
+</section>
+</main>
+<footer class="wrap">
+ <div><b>玩具砰砰屋 · Cocos 0.10.0</b><p>进度保存在当前浏览器。换设备前，可在「设置 → 备份与恢复」导出备份。</p></div>
+ <div class="downloads"><a download href="主界面设计.md">下载主界面说明</a><a download href="局外系统设计.md">下载局外系统设计稿</a><a download href="养成系统.md">下载伙伴养成手册</a></div>
+</footer>
+<dialog id="viewer" aria-label="实机画面"><button autofocus>关闭</button><img alt=""></dialog>
+<dialog id="cinema" aria-label="玩具砰砰屋无声游戏实录"><button autofocus>关闭</button><video controls playsinline muted preload="none" aria-label="滑动选关、试锤、底栏切换、签到、开盲盒、旋转图鉴玩具、养成、玩具屋抱抱、抛球与返回"></video><a href="Lobby.mp4" download>下载无声实录</a></dialog>
+<noscript>启用浏览器的 JavaScript 即可翻看截图，或直接下载页末的设计稿。</noscript>
+</body></html>
