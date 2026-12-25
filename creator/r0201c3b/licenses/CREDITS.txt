@@ -1,0 +1,397 @@
+玩具砰砰屋 · Cocos Creator 版 0.20.1
+
+界面与声音
+
+游戏界面沿用本项目 Three.js 旧版自有的布局、配色和控件样式。skin/Controls.png 将原版控件与新增图标整理为精灵图集，skin/Room.png 来自原版的棋盘背景。skin/Nursery.webp 为原工程 assets/room.webp 图鉴背景副本。
+portraits/P0.png 至 P7.png 分别由 Pig、Unicorn、Dino、Octopus、Chicken、Mushroom、Crab、Penguin 模型渲染。网页图标沿用独角兽头像。对应作者和许可见下方各条。
+skin/Sunroom.png 与 skin/Keepsakes.png 是为本游戏生成的阳光房背景和养成图标，使用 OpenAI 内置图像生成工具。
+0.20.1 首页两首、闯关三首和乐园四首配乐，以及天气、进场、技能、补货与结算的新素材均使用 Sound 为本项目原创制作。命中反馈由项目录音与 Sound 素材混音。循环剪辑和混音见 tools/audio-0201/master.py 与 tools/audio-0201/inplay/foley.py。引导语音使用本地普通话录音。游戏文字使用系统字体。
+
+三维模型
+
+项目包含 57 份 GLB 文件，其中 50 件来源作品使用 CC BY 4.0，右手模型另附 MIT 授权。同一件作品可能分拆为多份模型。Fridge.glb 由三件作品组合而成，分别列出署名。
+以下作品沿用原作者的 Creative Commons 署名 4.0 国际许可。模型在游戏中会进行缩放、定位、材质和动画适配。各条说明包括历次修改。
+manifest.json 中的 sourceSha256 记录原素材摘要，baseAsset 和 baseSha256 对应旧版工程中的中间资源，sha256 对应本版 assets/resources/models 下的文件。
+
+Armchair.glb
+  Cute Little Armchair for Kid - KC002 3D Model  /  Phuc Nguyen
+  https://sketchfab.com/models/c9c5648e16fa4ce18b80499ad8f4d277
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  合并网格，缩小纹理并压缩漫反射贴图。Cocos Creator 版清理未使用的节点与材质，重新封装为独立 GLB。
+
+Bakery.glb
+  🎂Pawtisserie 🎂  /  LeafChan
+  https://sketchfab.com/models/b8f0a9f2d01f4e609b84b2d787d96211
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  合并甜点柜台、陈列架和店员，调整比例和材质。
+
+Bed.glb
+  Bed Cartoon  /  Fanck Herve ASSOUMOU
+  https://sketchfab.com/models/3232c3eec8ed4c6493e5f1ff32ee126c
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  保留原被褥、枕头和床架，调整配色。Cocos Creator 版清理未使用的数据并重新封装，按床架、床垫和被褥分别适配材质。
+
+Biscuit.glb
+  Little floating island  /  tharadelamo
+  https://sketchfab.com/models/045ab0df160d4ae99be91dd46d4030fb
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  提取岛身、草坪与植被，调整配色并布置为可跳跃的平台。
+
+Cabinet.glb
+  Cartoon bathroom  /  Yuliya
+  https://sketchfab.com/models/dcb7185ebd334b64ab793dcc6bc7aa4c
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  分离洗手台、柜架、地垫、挂巾和瓷砖，保留手绘纹理，转换受光材质，WebP 与 Meshopt 压缩。Cocos Creator 版单独提取浴室置物柜。解压 Meshopt 几何并还原量化顶点。将内嵌 WebP 贴图转换为 PNG。
+
+Cake.glb
+  3December - Day 12 - Cake  /  Izzy
+  https://sketchfab.com/models/04ada1675a5b49ed9a192a551c155b32
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  分别提取蛋糕屋、云和球，调整颜色和比例。
+
+Carousel.glb
+  Ferris Wheel  /  3d.xyz
+  https://sketchfab.com/models/083804b02304412cbc2aef6c28bed357
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  拆分轮盘和座舱，调整座垫、双侧支撑、横轴和顶篷，添加灯饰与独立乘坐动画。Cocos Creator 版清除伞盖相互遮挡的冗余三角面，对齐上下层接缝。
+
+Castle.glb
+  Candy Kingdom  /  Shannen.Manansala
+  https://sketchfab.com/models/c5157b378fdf42808376664a67008b2d
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  合并城堡网格，调整比例、灯光与表面。
+
+Chicken.glb
+  Little Chick  /  4licia (https://sketchfab.com/4licia)
+  https://sketchfab.com/3d-models/little-chick-7b5c08e070de4deeba8c693016c36cab
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Adjusted size, orientation and materials, added armature, skin and seven actions
+
+Chute.glb
+  Slide PlayGround  /  vaedskalw
+  https://sketchfab.com/models/e59c8559ba42463881732790dcbfbb3c
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  合并网格，重新配色，按原模型滑道与阶梯适配移动。
+
+Counter.glb
+  Kitchen Stylized  /  Vladyslav Holhanov
+  https://sketchfab.com/3d-models/kitchen-stylized-06c98c98ba604ff7b22a9c98a4a6ae64
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  拆分冰箱、备餐柜和橱柜，调整橱柜布局、材质和配色，移除环境和其余物件。使用 Meshopt 压缩。Cocos Creator 版分离料理台，保留灶台、橱柜和水槽。解压 Meshopt 几何并还原量化顶点。
+
+Court.glb
+  THE PLAYGROUND  /  ScaryPlasmon
+  https://sketchfab.com/models/737ecf75ca5e4dc9902a1e3988051831
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  保留拼花地面，调整材质和高度。Cocos Creator 版重映射拼花地面的贴图颜色并重新压缩，移除顶点色通道，调整金属度与粗糙度。
+
+Crab.glb
+  Crab  /  Carlos.Maciel (https://sketchfab.com/Carlos.Maciel)
+  https://sketchfab.com/3d-models/crab-3d1442eb9e6844dc9c2ef6093328b7ae
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Adjusted size, orientation and materials, added armature, skin and seven actions
+
+Dining.glb
+  Table & Chair Sets  /  everycraft
+  https://sketchfab.com/3d-models/table-chair-sets-15b4b4e0159a4cbcb71165d9561195ea
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  保留餐桌和四把椅子，调整座距和高度，改成奶油色、薄荷绿和珊瑚粉。使用 Meshopt 压缩。Cocos Creator 版独立导出餐桌与配套座椅，适配就餐动作。解压 Meshopt 几何并还原量化顶点。
+
+Dino.glb
+  Dino Cartoon  /  Carlos.Maciel (https://sketchfab.com/Carlos.Maciel)
+  https://sketchfab.com/3d-models/dino-cartoon-faac9cc8b9c44b77a5d104819f3d67c8
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Reoriented, rescaled, adapted materials, rigged and animated for ToyPop
+
+Dishes.glb
+  Kitchen set  /  Blaž Mraz
+  https://sketchfab.com/3d-models/kitchen-set-5b08596fac96400a93071791bb5cc93b
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  提取木碗、苹果、杯子和叠盘，调整尺寸与配色。使用 Meshopt 压缩。Cocos Creator 版提取杯盘组，用于料理台、边桌和餐厅。解压 Meshopt 几何并还原量化顶点。
+
+Fern.glb
+  Cat-Lover Girls Room  /  mysticalzelda
+  https://sketchfab.com/models/c5d4f2ddb8644180bfbfe2a7a5dab9c2
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  拆分房间、窗、书架、盆栽和灯，调整尺寸和材质。Cocos Creator 版提取盆栽，调整叶片和花盆颜色。
+
+Folded.glb
+  Folded Towel  /  Nicothin
+  https://sketchfab.com/models/c5f9e72edf7d4b5eaa2ec9b95c3b099d
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  调整尺寸及朝向，保留折叠结构与格纹，适配布料颜色，WebP 与 Meshopt 压缩。Cocos Creator 版重建布料法线，适配不同色彩的折叠毛巾。解压 Meshopt 几何并还原量化顶点。将内嵌 WebP 贴图转换为 PNG。
+
+Fridge.glb
+  Kitchen Stylized  /  Vladyslav Holhanov
+  https://sketchfab.com/3d-models/kitchen-stylized-06c98c98ba604ff7b22a9c98a4a6ae64
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  保留圆弧外壳和把手，分离下柜门，调整转轴、配色及比例，移植内胆、隔板、门架与饮料瓶并使用 Meshopt 压缩。Cocos Creator 版适配门轴、冷藏灯和层板取物动作。解压 Meshopt 几何并还原量化顶点。
+  Refrigerator Lowpoly  /  OnOne Supplies
+  https://sketchfab.com/3d-models/refrigerator-lowpoly-4f45163bb6d2408c8f5a0d957acabbd7
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  提取冷藏室内胆或饮料瓶，调整比例与材质，组合至 Fridge.glb。
+  Isometric Kitchen (Study Render)  /  Slevea
+  https://sketchfab.com/3d-models/isometric-kitchen-study-render-699168dff5094f009f9b66ae4e59f448
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  提取冷藏室内胆或饮料瓶，调整比例与材质，组合至 Fridge.glb。
+
+Fruit.glb
+  Kitchen set  /  Blaž Mraz
+  https://sketchfab.com/3d-models/kitchen-set-5b08596fac96400a93071791bb5cc93b
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  提取木碗、苹果、杯子和叠盘，调整尺寸与配色。使用 Meshopt 压缩。Cocos Creator 版提取苹果盘，用于冰箱取物、料理和餐厅陈列。解压 Meshopt 几何并还原量化顶点。
+
+Garden.glb
+  candy island  /  Sami_Waiba
+  https://sketchfab.com/models/0f51283fff9e459ea2cbad306e206ad8
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  保留彩虹、云和糖果岛，清理中央通道，适配空中花园。
+
+Gift.glb
+  Present v2  /  Glitch5970 (https://sketchfab.com/Glitch5970)
+  https://sketchfab.com/3d-models/present-v2-1cf0ba39a67441498652123ea1c84239
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Removed bow and vertical band. Split the artist's lid into two hinged flaps and adjusted proportions and colors. Recessed the interior and removed the base ribbon. Refitted both flaps to the rim and moved their pivots to the folds.
+
+Hall.glb
+  Throne room - Medieval Fantasy Challenge  /  tuturu
+  https://sketchfab.com/models/6b9bd21610d4465d872bfcfe176e98e1
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  保留原王座大厅，调整光照、比例与通行范围。
+
+Island.glb
+  Amusement Park Island  /  Omid Saadat
+  https://sketchfab.com/models/9530547b964141909af87148bf13dd49
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  缩放游乐岛，保留原动画。Cocos Creator 版调整动画访问器与缓冲视图的步长声明，去除动画输出上的 byteStride，保留原始几何及动画采样数据。
+
+Lamp.glb
+  Cat-Lover Girls Room  /  mysticalzelda
+  https://sketchfab.com/models/c5d4f2ddb8644180bfbfe2a7a5dab9c2
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  拆分房间、窗、书架、盆栽和灯，调整尺寸和材质。Cocos Creator 版提取阅读灯，调整灯罩、支架和灯泡材质。
+
+Laundry.glb
+  [Stylized] Washing machine  /  metrosp
+  https://sketchfab.com/models/5ee9aa73c0344183ac2b14355b32e5ed
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  拆分门框及玻璃、内筒、旋钮和显示面板，适配动作与舱门材质，WebP 与 Meshopt 压缩。Cocos Creator 版保留活动部件，调整玻璃材质、滚筒旋转轴与开关门动画。解压 Meshopt 几何并还原量化顶点。将内嵌 WebP 贴图转换为 PNG。
+
+Library.glb
+  Mozilla Hubs Challenge - Wizard’s Library  /  mediochrea
+  https://sketchfab.com/models/36ce7f88393749caaed5d8b700f7b5d1
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  提取上层图书馆和天球仪，合并网格，调整纹理、照明和旋转动画。
+
+Loft.glb
+  Cute Isometric Room ✿  /  JaDe.Dfr
+  https://sketchfab.com/models/59429ffd87474792b15132a7df4c965f
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  保留家具与室内布置，合并静态网格，调整灯光、比例和可行走区域。
+
+Mushroom.glb
+  Cute mushroom  /  sigomatix (https://sketchfab.com/sigomatix)
+  https://sketchfab.com/3d-models/cute-mushroom-6fbed6b70a5a438d95a9ddb68a252b31
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Adjusted size, orientation and materials, added armature, skin and seven actions
+
+Octopus.glb
+  Cute Octopus W/ Bow Tie  /  xiaotian_prints (https://sketchfab.com/xiaotian_prints)
+  https://sketchfab.com/3d-models/cute-octopus-w-bow-tie-aca3a0004d3548c7b2fd0c008ecb8ba5
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Adjusted size, orientation and materials, added armature, skin and seven actions
+
+Pancakes.glb
+  Handpainted Pancake  /  Cozygon
+  https://sketchfab.com/models/c53ff2c38f6944d38ef691f50de62c37
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  保留原手绘松饼及蜂蜜模型，运行时调整尺寸并配合进餐动作。
+
+Pantry.glb
+  Kitchen Stylized  /  Vladyslav Holhanov
+  https://sketchfab.com/3d-models/kitchen-stylized-06c98c98ba604ff7b22a9c98a4a6ae64
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  拆分冰箱、备餐柜和橱柜，调整橱柜布局、材质和配色，移除环境和其余物件。使用 Meshopt 压缩。Cocos Creator 版单独提取餐边柜。解压 Meshopt 几何并还原量化顶点。
+
+Parlor.glb
+  Candy House  /  Jackie Do
+  https://sketchfab.com/models/4c173fc51b814048a25856d936094e22
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  转换材质，调整糖霜色彩和入口尺寸。Cocos Creator 版重映射底色贴图，移除额外的反射、折射和遮蔽材质通道，调整粗糙度。
+
+Penguin.glb
+  Cute Penguin 9th May 2020  /  Felix_Lim (https://sketchfab.com/Felix_Lim)
+  https://sketchfab.com/3d-models/cute-penguin-9th-may-2020-d2156bead52541e58a9c8ff3ec59624c
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Adjusted size, orientation and materials, added armature, skin and seven actions
+
+Pig.glb
+  Piggy Bank  /  mistour (https://sketchfab.com/mistour)
+  https://sketchfab.com/3d-models/piggy-bank-d4387ba82d8f4dda85826ee5815640b9
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Reoriented, rescaled, adapted materials, rigged and animated for ToyPop
+
+Sink.glb
+  Cartoon bathroom  /  Yuliya
+  https://sketchfab.com/models/dcb7185ebd334b64ab793dcc6bc7aa4c
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  分离洗手台、柜架、地垫、挂巾和瓷砖，保留手绘纹理，转换受光材质，WebP 与 Meshopt 压缩。Cocos Creator 版单独提取洗漱台和镜子。解压 Meshopt 几何并还原量化顶点。将内嵌 WebP 贴图转换为 PNG。
+
+Sofa.glb
+  Toon Sofa  /  Habib Siddick
+  https://sketchfab.com/models/2258ad546c434096aab2822b8cf4cf27
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  保留圆垫和扶手，合并网格，调整布料色。
+
+Summer.glb
+  Summer girl  /  xenia.lipilina
+  https://sketchfab.com/models/619cfd5b08ca46589ed3ad9f6154179f
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  保留原角色和骨骼，恢复绑定姿态，制作八段游戏动作并调整材质。Cocos Creator 版沿用原始骨骼、网格及动作，新增摩天轮坐姿 Sit 与抱玩具乘坐 SitCarry 两条动画。
+
+Sweets.glb 与 Gumball.glb
+  'Candyland' - Static 3D Model  /  SenorSquid
+  https://sketchfab.com/models/4925335cdcc44756b77260f66a173c9b
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  提取薄荷糖地基、棒棒糖和糖果手杖，重排场景。Gumball.glb 单独提取原作的圆糖，保持原始网格，用于彩球和雪球。
+
+TeaTable.glb
+  Tiny Isometric Living Room  /  alanclone1121
+  https://sketchfab.com/models/e6cc1e2bf9a64993867edc09c74449d9
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  提取地毯、电视、矮柜，调整材质和比例。Cocos Creator 版提取底柜并调整尺寸和配色，作为茶几使用。
+
+Television.glb
+  Tiny Isometric Living Room  /  alanclone1121
+  https://sketchfab.com/models/e6cc1e2bf9a64993867edc09c74449d9
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  提取地毯、电视、矮柜，调整材质和比例。Cocos Creator 版提取电视与底柜，适配屏幕动画。
+
+Towel.glb
+  Cartoon bathroom  /  Yuliya
+  https://sketchfab.com/models/dcb7185ebd334b64ab793dcc6bc7aa4c
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  分离洗手台、柜架、地垫、挂巾和瓷砖，保留手绘纹理，转换受光材质，WebP 与 Meshopt 压缩。Cocos Creator 版单独提取毛巾架和挂巾。解压 Meshopt 几何并还原量化顶点。将内嵌 WebP 贴图转换为 PNG。
+
+Tub.glb
+  Classic Bathtub  /  RenderArteStudio
+  https://sketchfab.com/models/7427e2c0c32c44b89deb058f6583742a
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  合并原白瓷缸与金脚网格，调整反射与原点，Meshopt 压缩。Cocos Creator 版单独提取浴缸，适配水面和泡沫。解压 Meshopt 几何并还原量化顶点。
+
+Unicorn.glb
+  unicornio  /  rocio gonzalez (https://sketchfab.com/roocioo0016)
+  https://sketchfab.com/3d-models/unicornio-04158f1247e943faa0f1f32601342605
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Reoriented, rescaled, adapted materials, rigged and animated for ToyPop
+
+tool-hammer.glb
+  Toy Hammer  /  Pedro Perim (https://sketchfab.com/PedroPerim)
+  https://sketchfab.com/3d-models/toy-hammer-a190e92f53814532bf2ef03ec56bd16a
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  Rescaled handle and head, adapted colors and grip
+
+引擎和网页适配
+
+Cocos Creator 3.8.8。网页构建时加入触摸事件的 cancelable 检查。场景移除了默认天空盒依赖。
+以下为随引擎提供的版权与许可声明。
+
+MIT License
+
+Copyright (c) 2013-2016 Chukong Technologies Inc.
+Copyright (c) 2017-2023 Xiamen Yaji Software Co., Ltd.
+
+http://www.cocos.com
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Hand.glb · Generic WebXR Hand · Right
+WebXR Input Profiles, Copyright (c) 2019 Amazon
+MIT 授权全文见 HAND-LICENSE.txt
+https://github.com/immersive-web/webxr-input-profiles/blob/f4992299601614adbfefd398dc8e281556bb7444/packages/assets/profiles/generic-hand/right.glb
+沿用原版右手骨骼和皮肤权重，在运行时根据握柄方向弯曲手指。
+
+广场商店与游乐设施
+
+Street.png 为下列实体模型、游戏原有锤子及玩具的本地引擎渲染图。使用与对应模型相同的署名和许可。
+
+Gacha.glb
+  Kawaii Gumball Machine  /  Blyderart (MariaDiazLabella / ItsMira)
+  https://sketchfab.com/3d-models/kawaii-gumball-machine-36099c4d40a74ca996850a9498a164a6
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  保留糖果机与内部玩具原网格和手绘色图，移除展示用地面、反向描边壳和机外散糖，分离玻璃罩、投币槽、摇柄、出货门、星饰和机盖。将握球的原有两个半球也用作可打开的扭蛋，调整配色、光照、触及距离与透明玻璃。
+
+Smithy.glb
+  Forge  /  Slam
+  https://sketchfab.com/3d-models/forge-27f787c674e34678913e70d013176fb1
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  场景概念来自 olya-nak。截取工坊、暖炉、灯、配药台和铁砧，移除原角色、武器、树根和展台，改装本游戏的玩具锤，将原铁砧移到角色身边。 概念图 https://www.deviantart.com/olya-nak/art/Blacksmith-s-room-809552128
+
+Curios.glb
+  Traveler Candy Cart  /  Nemesis22
+  https://sketchfab.com/3d-models/traveler-candy-cart-32277ce275c3442497f66aca27eab6fb
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  重置陈列车朝向、单位和枢轴，保留原始表面与贴图。
+
+WishPost.glb
+  Stylized Mailbox  /  csabat3D
+  https://sketchfab.com/3d-models/stylized-mailbox-da68794357584eb6a252dced2fe5354e
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  保留邮筒原始网格与贴图，拆分投递口活动盖板并设置旋转轴。
+
+Festival.glb
+  Carousel  /  Sergei Bashirov
+  https://sketchfab.com/3d-models/carousel-ac5a9ac7bb074ea0a94201ee7c97141b
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  保留木马原始网格，分离底座与旋转载具，调整为庆典配色。
+
+Tickets.glb
+  Ticket Booth  /  LeeVai
+  https://sketchfab.com/3d-models/ticket-booth-cbc119a2d3354e7fbc21145fead937c4
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  分离跑马灯与票亭，以糖果色重新配色。
+
+Chart.glb
+  Stylized Treasure Map  /  Izzy
+  https://sketchfab.com/3d-models/stylized-treasure-map-cec61143abbc46bc99201b591942688b
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  去除展示背景，重置手绘地图的轴心和尺寸，与导航车组合。
+
+Expedition.glb
+  Ice-cream cart (details)  /  Sona.Martirosyan
+  https://sketchfab.com/3d-models/ice-cream-cart-details-866817e13e0844afad1d72b791ef15e8
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  保留原推车和雨篷，去掉冰淇淋与厨具，修改配色并改为关卡导航车。
+
+Dais.glb
+  Bear Animation  /  Jack harper
+  https://sketchfab.com/3d-models/bear-animation-5874db7300244bc896e77e672e076d68
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  保留原作的颁奖台、编号和横幅，移除场地、队员、动画与文字，修改配色，增加横幅星纹并适配奖杯。
+
+PrizeCup.glb
+  Trophy Cup 001  /  NgoHongMinhVN
+  https://sketchfab.com/3d-models/trophy-cup-001-6837514b47324792bcfd9b970f8a7853
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+  保留奖杯及底座，重设材质、单位和枢轴。
+
+
+Interface symbols: see FLUENT-EMOJI.txt (Microsoft Corporation, MIT).
+Original Mandarin prompts rendered offline with Kokoro-82M-v1.1-zh, voice 11. No model weights in the game. https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh
+New scores, ambience and interaction recordings for 0.20.1 produced with Sound. See art/Sound/0201/sources.json, art/Sound/0201b/sources.json and art/Sound/sources.json for the music, stings and foley. Game mixes also use Toy Pop sound effects.
