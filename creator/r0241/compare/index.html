@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>玩具砰砰屋 · 造型放映室</title>
+<style>
+:root{--paper:#fcf8ee;--ink:#193653;--hot:#cd483d;--hint:#597081;--light:#e9e3d6;--round:ui-rounded,"PingFang SC","Hiragino Sans GB","Microsoft Yahei",system-ui,sans-serif}
+*{box-sizing:border-box} body{margin:0;background-color:var(--paper);color:var(--ink);font:15px/1.5 var(--round);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}button{font:inherit;color:inherit;cursor:pointer;border:none;background:transparent;padding:0;touch-action:manipulation}
+button,summary{transition:transform .17s,background .17s,color .17s}
+button:active{transform:translateY(1.5px)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #127ea6;outline-offset:4px}
+button:hover{color:var(--hot)}
+button[aria-pressed=true]:hover{color:var(--ink)}
+main,.top,.end{width:min(1190px,92%);margin:0 auto}
+header{border-bottom:1px solid #e3ddcf}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:20px;letter-spacing:1px}
+.brand small{color:var(--hint);font-size:12px;letter-spacing:.08em;font-weight:600;border-left:1px solid #bfb6a6;padding:2px 0 2px 14px}
+.brand svg{width:36px;height:38px}
+#blind,.red{font-weight:750;border:1.6px solid var(--ink);box-shadow:0 3px 0 var(--ink);border-radius:28px;padding:8px 16px;display:inline-flex;gap:9px;align-items:center;background:#fffdf8}
+#blind svg{width:19px}
+#blind:hover{background:#ffdfa0;color:var(--ink)}
+.top .red,.red{color:white;background:var(--hot);box-shadow:0 3px 0 #992b2b;border-color:#a93830}
+.red:hover{color:white;background:#ac392e}
+h1,h2,p{margin:0}
+h1{font-size:clamp(30px,3.4vw,47px);font-weight:900;letter-spacing:.018em;line-height:1.22}
+.head{display:flex;align-items:center;justify-content:space-between;margin:38px 0 25px;gap:25px}
+.head p{color:var(--hint);margin-top:7px;font-weight:500;font-size:15px}
+#tabs{display:flex;gap:5px;align-self:end;margin-bottom:5px}
+#tabs button{white-space:nowrap;border-radius:32px;padding:10px 19px;font-size:16px;font-weight:700}
+#tabs button[aria-pressed=true]{background:var(--ink);color:white}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:36px;align-items:start}
+.stage{background:white;overflow:hidden;border-radius:24px;box-shadow:0 4px 0 #d7ccbc,0 10px 24px #836b4610;border:1px solid #dad3c5}
+.media{aspect-ratio:16/9;overflow:hidden;position:relative;background:#f3eee2;display:flex;align-items:center;isolation:isolate}
+.media>img,.media video{width:100%;display:block;max-width:100%}
+#legend,.legend{display:flex;align-items:center;justify-content:center;min-height:62px;background:white;padding:0 2%}
+.legend span,#legend span{display:flex;align-items:center;justify-content:center;flex:1;gap:9px;font-weight:750;font-size:18px}
+.legend b,#legend b{font-size:12px;background:#fff0e8;color:#ae3b36;border-radius:7px;padding:3px 8px;letter-spacing:.08em}
+.legend span:first-child b,#legend span:first-child b{color:#506580;background:#edf1f5}
+#legend.live span:first-child b{color:#216757;background:#deefe9}
+#viewmenu{display:flex;justify-content:center;gap:19px;margin:22px auto 0}
+#viewmenu button{display:flex;align-items:center;gap:8px;color:var(--hint);position:relative;white-space:nowrap;font-size:15px;font-weight:650;padding:7px 8px 10px}
+#viewmenu button svg{width:20px;height:20px;stroke-width:1.85;stroke:currentColor;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#viewmenu button[aria-pressed=true]{color:#ad3931}
+#viewmenu button[aria-pressed=true]::after{content:'';height:3px;border-radius:8px;background:var(--hot);position:absolute;bottom:0;left:8px;right:8px}
+#note{font-size:14px;color:var(--hint);line-height:1.85;text-align:center;margin:13px auto 0;max-width:47em}
+#sidebar{padding:5px 0}
+.kicker{font-weight:800;color:#a53c32;display:flex;gap:8px;align-items:center;font-size:13px;letter-spacing:1px}
+.kicker:before{content:'';height:13px;width:5px;border-radius:8px;background:#de554c}
+#sidebar h2{font-size:26px;margin:10px 0 6px;font-weight:900}
+#desc{min-height:4.85em;line-height:1.75;font-size:15px;color:#455971}
+#info{margin-top:19px;border-spacing:0;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+#info th,#info td{padding:10px 0;border-bottom:1px solid var(--light);text-align:right;font-size:14px}
+#info th{font-size:12px;font-weight:620;color:var(--hint);padding:0 0 7px}
+#info th:first-child,#info td:first-child{text-align:left}
+#info td:first-child{font-weight:750}
+.small{font-size:12px;line-height:1.65;color:var(--hint);margin:9px 0 22px}
+.tip{position:relative;padding:17px 19px;border-radius:15px;background:#ffebbb;color:#6d431f;line-height:1.8;transform:rotate(-.6deg);font-size:14px}
+.tip strong{display:block;font-size:16px;font-weight:830;margin-bottom:3px}
+.tip:before{content:'';display:block;position:absolute;right:22px;top:-5px;width:46px;height:16px;transform:rotate(6deg);background:#e4ac736b}
+.end{margin-top:34px;padding:18px 0 40px;border-top:1px solid #dfd7c6;color:var(--hint);font-size:13px;line-height:1.75}
+.end summary{cursor:pointer;font-size:15px;color:var(--ink);font-weight:700}
+.end p{margin-top:10px}
+#credits{display:flex;flex-wrap:wrap;gap:0 22px;margin:5px 0}
+#credits a{display:inline-block;padding:6px 0;overflow-wrap:anywhere}
+#credits a:hover{color:#b83e39}
+.media .closeups{display:flex;width:100%;align-items:center;gap:1px;background:#fbfcf8}
+.closeups button,.snapshot button{display:block;overflow:hidden;flex:1;aspect-ratio:1/1;position:relative}
+.closeups img,.snapshot img{display:block;width:100%;height:100%;object-fit:contain}
+.media .snapshot{background:#d9eced;display:flex;align-items:center;justify-content:center;width:100%;height:100%;gap:6px;padding:0 7%}
+.snapshot button{height:100%;flex:0 1 auto}
+.snapshot.tall{gap:3%;padding:0;background:#203c58}
+.snapshot.tall button{height:100%;aspect-ratio:390/844}
+.snapshot.hug{gap:2px;padding:0;background:#fff}
+.snapshot.hug button{height:100%;width:calc(50% - 1px);aspect-ratio:auto;flex:1;min-width:0}
+.snapshot.hug img{object-fit:cover}
+#photos:not([hidden]){display:flex;width:fit-content;max-width:100%;margin:12px auto 0;padding:3px;gap:1px;background:#eae3d9;border-radius:24px}
+#photos button{padding:8px clamp(9px,3vw,18px);color:#425771;font-size:14px;font-weight:650;border-radius:22px}
+#photos button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 3px #27364621}
+.media .pose{position:absolute;top:3%;right:2%;background:#fff;border:1px solid var(--light);border-radius:15px;font-weight:700;font-size:14px;padding:6px 16px;z-index:2}
+dialog{padding:0;color:var(--ink);max-height:92dvh;max-width:min(92vw,1010px);background:var(--paper);border:none;border-radius:22px;box-shadow:0 13px 88px #12253b66;overscroll-behavior:contain}
+#trial::backdrop{background:#172d42fa}body:has(dialog[open]){overflow:hidden}dialog::backdrop{background:#0e2538df}
+#zoom{background:transparent;overflow:visible;border-radius:7px}
+#zoom img{display:block;object-fit:contain;max-height:84dvh;max-width:92vw;margin:auto;border-radius:10px}
+.cross{cursor:pointer;width:40px;height:40px;background:#fff;border-radius:50%;display:grid;place-items:center;box-shadow:0 3px 6px #142b4529;font-size:28px;font-weight:600;line-height:1}
+#zoom .cross{position:absolute;right:6px;top:6px}
+#trial{padding:28px 30px;width:min(1010px,94vw)}
+#trial .cross{position:absolute;right:20px;top:18px}
+#trial h2{font-size:26px;margin:3px 50px 4px 0}
+#trial p{color:var(--hint)}
+#options{display:flex;gap:12px;justify-content:center;align-items:center;margin:20px 0}
+#options button,.pick{border-radius:18px;overflow:hidden;flex:1;background:#fff;border:2px solid var(--light);max-width:420px}
+#options button[aria-pressed=true]{border:2px solid #b33a31;box-shadow:0 0 0 3px #ffd28f}
+#options img{width:100%;display:block}
+#options b{display:block;font-size:18px;padding:9px 0}
+#voter{display:flex;align-items:center;gap:12px;justify-content:center}
+#voter button{min-width:99px;padding:9px 16px;border-radius:25px;font-weight:700}
+#reveal:disabled{color:#79909f;background:#e0e5e6;box-shadow:none;border-color:transparent;cursor:default}
+#modalsummary{padding:0 2px;display:flex;flex-wrap:wrap;gap:6px}
+#modalsummary>span{padding:6px 10px;background:#ede8d9;border-radius:10px;font-size:14px}
+#modalsummary:empty{display:none}
+#card{display:none}
+@media(max-width:1060px){
+  .viewer{gap:23px;grid-template-columns:minmax(0,1fr) 275px}
+  .head{gap:7px} #tabs button{padding:9px 13px;font-size:15px}
+  #viewmenu{gap:8px} #viewmenu button{font-size:14px;padding:6px}
+  #sidebar{padding-top:0} #sidebar h2{font-size:22px}
+  .legend span,#legend span{font-size:16px;gap:6px}
+}
+@media(max-width:840px){
+  main,.top,.end{width:min(94%,698px)}
+  .viewer{display:block}
+  .head{display:block;margin:24px 0 13px}
+  .head p{font-size:14px}
+  #tabs{justify-content:space-between;margin-top:16px;gap:1px}
+  #tabs button{font-size:15px;padding:9px 10px}
+  #sidebar{margin-top:26px;border-top:1px solid #ded6c6;padding-top:18px}
+  #desc{min-height:0}#info{margin-top:20px}
+  #sidebar h2{margin:8px 0 5px}
+  #viewmenu{margin-top:17px;gap:15px}
+  #viewmenu button{font-size:15px}
+  #note{text-align:left}
+  .end{margin-top:22px}#legend{min-height:52px}
+  .top{min-height:63px}.brand small{display:none}
+  .tip{transform:none}
+}
+@media(max-width:540px){
+  .brand{font-size:17px;gap:8px}.brand svg{width:29px;height:32px}#blind{padding:7px 13px;font-size:14px}
+  .head{margin-top:18px}h1{font-size:29px}
+  #tabs button{padding:9px 8px;font-size:14px}
+  #viewmenu{gap:3px;margin-top:14px;justify-content:space-between}
+  #viewmenu button{font-size:14px;gap:4px;padding:8px 4px}
+  #viewmenu button svg{width:17px}
+  .stage{border-radius:16px}
+  #legend span{font-size:15px}
+  #legend b{padding:2px 5px;font-size:11px}
+  #legend{min-height:46px}
+  #note{font-size:13px;line-height:1.7}
+  .media .pose{font-size:12px;padding:5px 11px;top:5px;right:5px}
+  #trial{padding:19px 10px}
+  #trial h2{font-size:20px}#trial p{font-size:14px}
+  #trial .cross{top:14px;right:12px;width:32px;height:32px;font-size:22px}
+  #options{gap:6px}#options button{border-radius:10px}
+  #options b{font-size:14px}#voter{gap:2px}
+  #voter button{min-width:auto;padding:9px 13px;font-size:14px}
+  .media.detail{aspect-ratio:auto;min-height:54vw;padding:22px 0;background:#d9eae3}
+}
+@media(max-width:370px){
+  #tabs button{font-size:13px;padding:8px 5px}#viewmenu button{font-size:13px;flex-direction:column}
+  #legend span{font-size:13px}#legend b{font-size:10px;padding:1px 4px}#trial h2{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<div class="brand"><svg viewBox="0 0 42 43" aria-hidden="true" fill="none" stroke="#193653" stroke-width="2.3" stroke-linejoin="round"><path d="M6 16v17l15 8 15-8V16" fill="#e86752"/><path d="M21 25v16l15-8V16" fill="#cc423b"/><path fill="#f7bb50" d="M6 16 21 9l15 7-15 9z"/><path d="M12 13l5-5 1-5 4 2 5-3 1 6 5 4-6 4-1 5-6-2-5 2-1-6z" fill="#ffd458"/><path fill="#f8ece1" d="m6 16 15 9-5 6-15-9zm30 0-15 9 5 6 15-9z"/></svg>玩具砰砰屋 <small>造型放映室</small></div>
+<button id="blind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h3c4 0 7 14 12 14h3m-3-3 3 3-3 3M3 19h3c4 0 7-14 12-14h3m-3-3 3 3-3 3"/></svg>盲选造型</button>
+</div></header>
+<main>
+<div class="head"><div><h1>新旧造型对照</h1><p>同一组灯光和镜头。看看谁更适合你的乐园。</p></div><nav id="tabs" aria-label="选择对照组"></nav></div>
+<div class="viewer">
+<section aria-label="游戏画面">
+<div class="stage"><div class="media" id="media"></div><div id="legend"></div></div>
+<nav id="viewmenu" aria-label="画面模式">
+<button data-view="still"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 16 5-6 7 7 4-3 3 2"/><circle cx="16" cy="9" r="1.5"/></svg>同框</button>
+<button data-view="film"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4z"/></svg>看动作</button>
+<button data-view="detail"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg>看细节</button>
+<button data-view="live"><svg viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 6l1 6q-1 5-6-1H8q-5 6-6 1l1-6q1-6 5-6Z"/><path d="M6 10h5M8.5 7.5v5M17 9h.1m-2 3h.1"/></svg>游戏实拍</button>
+</nav>
+<nav id="photos" hidden aria-label="查看抱姿与同乘">
+<button data-pose="side">侧面</button>
+<button data-pose="front">正面</button>
+<button data-pose="ride">乐园同乘</button>
+</nav>
+<p id="note"></p>
+</section>
+<aside id="sidebar">
+<div class="kicker" id="section"></div>
+<h2 id="name"></h2>
+<p id="desc"></p>
+<table id="info"><thead><tr><th>造型</th><th>三角面</th><th>动作</th><th>模型包</th></tr></thead><tbody></tbody></table>
+<p class="small">统计包含 GLB 里的全部网格和动作。模型包为本次构建的压缩体积，实际下载受缓存影响。</p>
+<div class="tip"><strong>在游戏里试穿</strong>通过第 22 关后，打开「乐园 → 更多 → 试衣间」。原款仍可选，只有确认制作丸子头会花费 160 金币。</div>
+</aside>
+</div>
+</main>
+<footer class="end"><details><summary>拍摄说明与原作署名</summary>
+<p>同框图与无声短片用 Creator 版的 3D 舞台录制。每组固定镜头、灯光和摆放尺度，按最长边缩放玩偶。细节图使用单独的近景机位。原作由各位美术作者制作，本版调整了比例、材质、骨骼与动画，朵朵的丸子头独立授权。所有选择只留在当前页面，关闭后清除。</p>
+<div id="credits"></div>
+<p>原作按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0</a> 授权。来源含 <a href="https://huggingface.co/datasets/allenai/objaverse" target="_blank" rel="noopener noreferrer">Objaverse 1.0</a>。人物基础动作由小夏的动作重定向。原作者未参与本次评选。</p>
+</details></footer>
+<dialog id="trial" aria-labelledby="trialTitle">
+<button class="cross" aria-label="关闭盲选">×</button>
+<h2 id="trialTitle">只看造型，你喜欢哪一个？</h2>
+<p id="instruction"></p><div id="options"></div><div id="voter"><button id="tie">差不多</button><button id="angle">换个角度</button><button id="reveal" class="red" disabled>揭晓</button></div>
+<div id="modalsummary"></div>
+</dialog>
+<dialog id="zoom"><button class="cross" aria-label="关闭大图">×</button><img alt=""></dialog>
+<div id="card"></div>
+<script>
+'use strict';
+const {groups,details,bun}={"groups":[{"title":"人物","key":"keepers","actors":[["Summer","小夏"],["Poppy","朵朵"],["Milo","米洛"]],"note":"看发丝、眼神和手臂摆动。朵朵有双辫和丸子头，米洛穿针织上衣。三人沿用同一套动作节拍。","action":"待机、行走、转身、欢呼","live":["family.png","bun.png"],"labels":["游戏内导出的全家福","朵朵 · 可可丸子头"]},{"title":"奶油熊","key":"Mallow","actors":[["Pig","桃桃猪"],["Mallow","奶油熊"]],"note":"从光滑的储蓄罐换成缎带布偶。留意坐姿、毛绒表面的柔光与走路时的摆臂。","action":"待机、行走、转身、跳舞","live":["Mallow-carry.png","Mallow-ride.png"],"labels":["乐园 · 抱起","摩天轮 · 同乘"],"player":"小夏"},{"title":"章鱼伯爵","key":"Earl","actors":[["Octopus","小章鱼"],["Earl","章鱼伯爵"]],"note":"高帽、单片眼镜和手杖留住角色的侧面轮廓。后排触手贴地，身体和帽檐分别摆动。","action":"待机、行走、转身、跳舞","live":["Earl-carry.png","Earl-ride.png"],"labels":["乐园 · 抱起","摩天轮 · 同乘"],"player":"米洛"},{"title":"香蕉仔","key":"Peel","actors":[["Mushroom","蘑菇仔"],["Peel","香蕉仔"]],"note":"头顶是完整的果柄。脚掌放平，走路时由腿部交替抬脚，果皮沿肩膀摆动。","action":"待机、行走、转身、跳舞","live":["Peel-carry.png","Peel-ride.png"],"labels":["乐园 · 抱起","摩天轮 · 同乘"],"player":"朵朵"},{"title":"度假蟹","key":"Marina","actors":[["Crab","小红蟹"],["Marina","度假蟹"]],"note":"度假蟹的轮廓横向展开。按同一宽度展示，身体会更低。抱起时双手托住蟹壳两侧。","action":"待机、行走、转身、跳舞","live":["Marina-carry.png","Marina-ride.png"],"labels":["乐园 · 抱起","摩天轮 · 同乘"],"player":"米洛"}],"details":{"Summer":{"title":"小夏","triangles":57256,"clips":10,"bytes":1183190,"source":"https://sketchfab.com/models/619cfd5b08ca46589ed3ad9f6154179f","author":"xenia.lipilina"},"Poppy":{"title":"朵朵","triangles":94904,"clips":10,"bytes":1614672,"source":"https://sketchfab.com/3d-models/toon-girl-character-972a7385a44f40179868adcad7055165","author":"silentsheri"},"Milo":{"title":"米洛","triangles":177030,"clips":10,"bytes":2367652,"source":"https://sketchfab.com/3d-models/boy-0c6af02e4d814d05a03a0f1df43d03ed","author":"Weiting Ke"},"Pig":{"title":"桃桃猪","triangles":33792,"clips":7,"bytes":902641,"source":"https://sketchfab.com/3d-models/piggy-bank-d4387ba82d8f4dda85826ee5815640b9","author":"mistour"},"Mallow":{"title":"奶油熊","triangles":22040,"clips":8,"bytes":295699,"source":"https://sketchfab.com/3d-models/teddy-bears-e84b12b4ac20402aaf4d40f2219cd0e2","author":"hectopod"},"Octopus":{"title":"小章鱼","triangles":171394,"clips":7,"bytes":1744418,"source":"https://sketchfab.com/3d-models/cute-octopus-w-bow-tie-aca3a0004d3548c7b2fd0c008ecb8ba5","author":"xiaotian_prints"},"Earl":{"title":"章鱼伯爵","triangles":152654,"clips":8,"bytes":2368765,"source":"https://sketchfab.com/3d-models/cute-british-octopus-69cef05348644cbe857651dbece3ca2f","author":"Ilovepancakesss"},"Mushroom":{"title":"蘑菇仔","triangles":37188,"clips":7,"bytes":989525,"source":"https://sketchfab.com/3d-models/cute-mushroom-6fbed6b70a5a438d95a9ddb68a252b31","author":"sigomatix"},"Peel":{"title":"香蕉仔","triangles":114176,"clips":8,"bytes":1295353,"source":"https://sketchfab.com/3d-models/banana-man-a4e4c63a8bc347ad84b81e4019007869","author":"illuminatic"},"Crab":{"title":"小红蟹","triangles":194434,"clips":7,"bytes":3607393,"source":"https://sketchfab.com/3d-models/crab-3d1442eb9e6844dc9c2ef6093328b7ae","author":"Carlos.Maciel"},"Marina":{"title":"度假蟹","triangles":59384,"clips":8,"bytes":705247,"source":"https://sketchfab.com/3d-models/little-crab-7ad9d85d5e874ce4b25a50dc001d5bd4","author":"Coaxo"}},"bun":{"source":"https://sketchfab.com/3d-models/female-hair-bun-96f38f5e896b41e9b379ca299e8d552c","author":"AlexM777"}};
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const params=new URL(location.href).searchParams;
+let current=Math.max(0,groups.findIndex(g=>g.key===params.get('model'))),view=params.get('view')==='live'?'live':'still',angle=false;
+let pose='side';
+const drawTag=(name,code)=>'<span><b>'+code+'</b>'+name+'</span>';
+function labels(g){
+  return g.actors.map(([,name],i)=>drawTag(name,i?'试穿':'原款')).join('');
+}
+function show(index=current,mode=view){
+  const g=groups[index],media=$('#media'),legend=$('#legend');
+  current=index;view=mode;
+  $('#photos').hidden=mode!=='live'||!index;
+  all('#photos button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pose===pose));
+  all('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',index===i));
+  all('#viewmenu button').forEach(b=>b.setAttribute('aria-pressed',mode===b.dataset.view));
+  const video=media.querySelector('video');
+  if(video){video.pause();video.removeAttribute('src');video.load()}
+  media.className='media '+mode;
+  legend.className=mode;
+  const names=g.actors.map(a=>a[1]).join('、');
+  legend.innerHTML=labels(g);
+  const poster='media/'+g.key+'-group.png';
+  const newImage=(src,title)=>'<button data-large="'+src+'" aria-label="放大'+title+'"><img src="media/'+src+'" alt="'+title+'"></button>';
+  const note=$('#note');
+  if(mode==='still'){
+    media.innerHTML='<img alt="'+names+'同框对照" src="'+poster+'">';
+    note.textContent=index?'左边是原款，右边是乐园新造型。打开「看细节」可以单独放大。':'小夏保留为默认造型。朵朵和米洛都能免费试穿、切换。';
+  }else if(mode==='film'){
+    media.innerHTML='<video controls muted playsinline loop preload="metadata" poster="'+poster+'" aria-label="'+names+'的动作对照" src="media/'+g.key+'.mp4"></video>';
+    note.textContent=g.action+'。短片无声，可拖动进度条逐段看。';
+    const v=media.querySelector('video');
+    v.play().catch(()=>{});
+  }else if(mode==='detail'){
+    media.innerHTML='<div class="closeups">'+g.actors.map(([key,title])=>newImage(key+(angle?'-side':'')+'.png',title)).join('')+'</div><button class="pose">'+(angle?'看正面':'看侧面')+'</button>';
+    media.querySelector('.pose').onclick=()=>{angle=!angle;show()};
+    note.textContent='轻点任一张大图查看纹理，切换角度观察轮廓和接缝。';
+  }else if(index && pose!=='ride'){
+    const tags=['调整前','调整后'];
+    media.innerHTML='<div class="snapshot hug">'+['before','after'].map((v,i)=>newImage(g.key+'-'+pose+'-'+v+'.png',g.player+'抱'+g.title+' · '+tags[i])).join('')+'</div>';
+    legend.innerHTML=tags.map(t=>'<span>'+t+'</span>').join('');
+    note.textContent=g.player+'抱'+g.title+'，同一镜位实拍。对比下巴与玩偶的间距、两只手的落点。轻点任一张可放大。';
+  }else{
+    media.innerHTML='<div class="snapshot '+(index?'tall':'')+'">'+g.live.map((file,i)=>newImage(file,g.labels[i])).join('')+'</div>';
+    legend.innerHTML=g.labels.map(name=>'<span>'+name+'</span>').join('');
+    note.textContent=index?'左图是抱起的瞬间，右图是乘上摩天轮后。轻点照片看原图。':'左图是游戏内保存的合照，右图是试衣间的独立发型。轻点照片看原图。';
+  }
+  $('#section').textContent='0'+(1+index)+' / 05　'+(index?'玩偶装扮':'人物造型');
+  $('#name').textContent=index?g.actors[0][1]+' 与 '+g.title:'小夏、朵朵与米洛';
+  $('#desc').textContent=g.note;
+  $('#info tbody').innerHTML=g.actors.map(([key,name])=>{
+    const m=details[key];
+    return '<tr><td>'+name+'</td><td>'+m.triangles.toLocaleString('en-US')+'</td><td>'+m.clips+'</td><td>'+(m.bytes/1e6).toFixed(2)+' MB</td></tr>';
+  }).join('');
+}
+groups.forEach((g,i)=>{const b=document.createElement('button');b.textContent=g.title;b.onclick=()=>show(i);$('#tabs').append(b)});
+all('#viewmenu button').forEach(b=>b.onclick=()=>show(current,b.dataset.view));
+all('#photos button').forEach(b=>b.onclick=()=>{pose=b.dataset.pose;show(current,'live')});
+$('#media').addEventListener('click',e=>{
+  const target=e.target.closest('button[data-large]');
+  if(!target)return;
+  const z=$('#zoom img');
+  z.src='media/'+target.dataset.large;
+  z.alt=target.querySelector('img').alt;
+  $('#zoom').showModal();
+});
+all('dialog').forEach(d=>{
+  d.querySelector('.cross').onclick=()=>d.close();
+  d.addEventListener('click',e=>{
+    if(e.target!==d)return;
+    const r=d.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
+  });
+});
+[...Object.values(details),{...bun,title:'丸子头'}].forEach(m=>{
+  const a=document.createElement('a');a.href=m.source;a.target='_blank';a.rel='noopener noreferrer';
+  a.textContent=m.title+' · '+m.author;$('#credits').append(a);
+});
+let order=[],round=0,selected=-1,shown=false,side=false,answers={};
+function beginBlind(index){
+  round=index;shown=false;selected=-1;side=false;
+  order=groups[round].actors.slice();
+  for(let i=order.length-1;i>0;i--){const n=Math.floor(Math.random()*(i+1));[order[n],order[i]]=[order[i],order[n]]}
+  paintBlind();
+  if(!$('#trial').open)$('#trial').showModal();
+}
+function paintBlind(){
+  const g=groups[round],done=Object.keys(answers).length;
+  $('#trialTitle').textContent=shown?(selected>=0?'你选了'+order[selected][1]:'这一组难分高下'):'只看造型，你喜欢哪一个？';
+  $('#instruction').textContent=shown?'已选 '+done+' / 5 组。结果仅在这次查看时保留。':'第 '+(round+1)+' 组，共 5 组。顺序已打乱，可以换个角度再选。';
+  $('#options').replaceChildren();
+  order.forEach(([key,name],i)=>{
+    const b=document.createElement('button');b.disabled=shown;
+    b.innerHTML='<img alt="候选 '+('ABC'[i])+'" src="media/'+key+(side?'-side':'')+'.png"><b>'+(shown?name+' · '+(g.actors[0][0]===key?'原款':'试穿'):'ABC'[i])+'</b>';
+    b.setAttribute('aria-pressed',selected===i);
+    b.onclick=()=>{selected=i;paintBlind();$('#options').children[i].focus({preventScroll:true})};
+    $('#options').append(b);
+  });
+  $('#tie').textContent=shown?'再选一次':'差不多';
+  $('#angle').textContent=side?'看正面':'换个角度';
+  $('#reveal').disabled=selected===-1;
+  $('#reveal').textContent=!shown?'揭晓':done===5?'回到对照':'下一组';
+  $('#modalsummary').innerHTML=shown?Object.keys(answers).map(i=>'<span>第 '+(Number(i)+1)+' 组　'+answers[i]+'</span>').join(''):'';
+}
+$('#blind').onclick=()=>{$('#media video')?.pause();answers={};beginBlind(current)};
+$('#tie').onclick=()=>{if(shown){delete answers[round];beginBlind(round)}else{selected=-2;$('#reveal').disabled=false;$('#reveal').click()}};
+$('#angle').onclick=()=>{side=!side;paintBlind()};
+$('#reveal').onclick=()=>{
+  if(shown){
+    if(Object.keys(answers).length===5)return $('#trial').close();
+    let next=(round+1)%5;while(answers[next])next=(next+1)%5;beginBlind(next);
+  }else{
+    answers[round]=selected===-2?'差不多':order[selected][1];shown=true;paintBlind();
+  }
+};
+$('#trial').addEventListener('close',()=>{if(!$('#media').children.length)show(current)});
+if(params.has('blind')){view='still';beginBlind(current)}else show(current);
+</script>
+</body>
+</html>
